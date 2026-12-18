@@ -60,6 +60,36 @@ void main() {
     tester.view.resetViewPadding();
   });
 
+  testWidgets('AppWrapper can extend scrollable content behind its FAB', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(390, 844);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: AppWrapper(
+          title: 'Test',
+          fab: FloatingActionButton(onPressed: () {}),
+          extendBodyBehindFab: true,
+          body: ListView.builder(
+            key: const ValueKey('content-list'),
+            itemCount: 20,
+            itemBuilder: (context, index) => Text('Item $index'),
+          ),
+        ),
+      ),
+    );
+
+    expect(
+      tester.getRect(find.byKey(const ValueKey('content-list'))).bottom,
+      greaterThan(tester.getRect(find.byType(FloatingActionButton)).top),
+    );
+
+    tester.view.resetPhysicalSize();
+    tester.view.resetDevicePixelRatio();
+  });
+
   testWidgets('About content scrolls in short landscape layouts', (
     tester,
   ) async {

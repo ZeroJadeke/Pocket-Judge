@@ -253,6 +253,7 @@ class _TournamentRulesViewState extends State<TournamentRulesView> {
         searchBar: searchBar,
         endDrawer: indexDrawer,
         fab: fab,
+        extendBodyBehindFab: true,
         handleSystemBack: false,
         body: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -261,6 +262,7 @@ class _TournamentRulesViewState extends State<TournamentRulesView> {
               child: ScrollablePositionedList.builder(
                 itemPositionsListener: _itemPositionsListener,
                 itemScrollController: scrollController,
+                padding: EdgeInsets.only(bottom: fab == null ? 0 : 96),
                 itemCount: _filteredRules!.length,
                 itemBuilder: (context, index) {
                   return RuleWidget(

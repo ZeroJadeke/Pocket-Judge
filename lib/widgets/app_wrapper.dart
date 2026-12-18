@@ -12,6 +12,7 @@ class AppWrapper extends StatelessWidget {
     this.searchBar,
     this.endDrawer,
     this.fab,
+    this.extendBodyBehindFab = false,
     this.handleSystemBack = true,
   });
 
@@ -20,6 +21,7 @@ class AppWrapper extends StatelessWidget {
   final Widget? searchBar;
   final Widget? endDrawer;
   final Widget? fab;
+  final bool extendBodyBehindFab;
   final bool handleSystemBack;
 
   @override
@@ -140,7 +142,7 @@ class AppWrapper extends StatelessWidget {
                       12,
                       5,
                       12,
-                      fab == null ? 5 : 96,
+                      fab == null || extendBodyBehindFab ? 5 : 96,
                     ),
                     child: body,
                   ),

@@ -153,6 +153,7 @@ class _CoreRulesViewState extends State<CoreRulesView> {
         title: widget.title,
         searchBar: searchBar,
         fab: fab,
+        extendBodyBehindFab: true,
         handleSystemBack: false,
         body: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -161,6 +162,7 @@ class _CoreRulesViewState extends State<CoreRulesView> {
               child: ScrollablePositionedList.builder(
                 itemPositionsListener: _itemPositionsListener,
                 itemScrollController: scrollController,
+                padding: EdgeInsets.only(bottom: fab == null ? 0 : 96),
                 itemCount: _filteredRules!.length,
                 itemBuilder: (context, index) {
                   return RuleWidget(
