@@ -71,10 +71,6 @@ class AboutView extends StatelessWidget {
             Text(
               'For feedback, feature requests, or bug reports, please contact pocketjudge.business@riftboundjudge.net or open an issue on Github.',
             ),
-            const SizedBox(height: 10),
-            Text(
-              "Pocket Judge was created under Riot Games' \"Legal Jibber Jabber\" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.",
-            ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceEvenly,
               children: [
@@ -98,6 +94,10 @@ class AboutView extends StatelessWidget {
             const SizedBox(height: 10),
             Text(
               'This app is not produced by or affiliated with Riot Games, Riftbound, Tencent, UVS, or any related entities. All card images remain the copyright of Riot Games. All rules, guides, card information, etc are published by Riot Games.',
+            ),
+            const SizedBox(height: 10),
+            Text(
+              "Pocket Judge was created under Riot Games' \"Legal Jibber Jabber\" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.",
             ),
             if (Platform.isAndroid) ...[
               Center(child: Text('Want to support the project?')),
