@@ -1,12 +1,16 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart' hide Text;
+import 'package:flutter/widgets.dart' as widgets;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:pocket_judge/card_search/card.dart';
+import 'package:pocket_judge/card_search/card_search_view.dart';
 import 'package:pocket_judge/card_search/card_search_viewmodel.dart';
 import 'package:pocket_judge/utils/hashing.dart';
+import 'package:provider/provider.dart';
 import 'package:shouldly/shouldly.dart';
 
 class FakePathProviderPlatform extends Fake
@@ -81,6 +85,49 @@ void main() {
     if (await tempDir.exists()) {
       await tempDir.delete(recursive: true);
     }
+  });
+
+  testWidgets('card gallery returns to its originating rule', (tester) async {
+    await tester.pumpWidget(
+      ChangeNotifierProvider<SearchViewModel>.value(
+        value: vm,
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const CardSearchView(
+                        title: 'Card Search',
+                        backToRuleNumber: '123.',
+                      ),
+                    ),
+                  );
+                },
+                child: const widgets.Text('Open gallery'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Open gallery'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Go back to 123.'), findsOneWidget);
+    final galleryScaffold = tester.widget<Scaffold>(find.byType(Scaffold).last);
+    expect(galleryScaffold.floatingActionButton, isA<FloatingActionButton>());
+    final scrollView = tester.widget<SingleChildScrollView>(
+      find.byType(SingleChildScrollView),
+    );
+    expect(scrollView.padding, const EdgeInsets.only(bottom: 96));
+    await tester.tap(find.text('Go back to 123.'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Open gallery'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   group('Simple name tests', () {

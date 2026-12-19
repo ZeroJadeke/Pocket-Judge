@@ -101,12 +101,13 @@ class _CoreRulesViewState extends State<CoreRulesView> {
       }
     }
 
-    void cardLinkCallback(String cardName) {
+    void cardLinkCallback(String originatingRuleNumber, String cardName) {
       Navigator.of(context).push(
         MaterialPageRoute(
           builder: (_) => CardSearchView(
             title: 'Card Search',
             initialSearch: 'name:"$cardName"',
+            backToRuleNumber: originatingRuleNumber,
           ),
         ),
       );
@@ -177,13 +178,15 @@ class _CoreRulesViewState extends State<CoreRulesView> {
                 padding: EdgeInsets.only(bottom: fab == null ? 0 : 96),
                 itemCount: _filteredRules!.length,
                 itemBuilder: (context, index) {
+                  final rule = _filteredRules![index];
                   return RuleWidget(
-                    model: _filteredRules![index],
+                    model: rule,
                     callback: linkCallback,
                     shouldIndent: !_viewModel.isFiltered,
                     searchQuery: _textController.text,
                     highlightSearchMatches: highlightSearchMatches,
-                    onCardTap: cardLinkCallback,
+                    onCardTap: (cardName) =>
+                        cardLinkCallback(rule.number, cardName),
                   );
                 },
               ),
