@@ -16,6 +16,7 @@ class RuleWidget extends StatelessWidget {
     this.skipStandaloneExampleFormatting = false,
     this.searchQuery,
     this.highlightSearchMatches = true,
+    this.onCardTap,
   });
 
   final RuleModel model;
@@ -24,6 +25,7 @@ class RuleWidget extends StatelessWidget {
   final bool skipStandaloneExampleFormatting;
   final String? searchQuery;
   final bool highlightSearchMatches;
+  final ValueChanged<String>? onCardTap;
 
   String _getParentRule() {
     final fragments = model.number.split('.');
@@ -184,8 +186,10 @@ class RuleWidget extends StatelessWidget {
       }
     }
 
+    final cardTap = onCardTap;
     final RegExp ruleReferenceRegex = RegExp(
-      r'See (?:[Rr]ule )?(\d+(?:\.?[\w\d]\.?)+).+?(?= for )?|(?<![\w.])(\d{3,}(?:\.\w+)+\.?)(?![\w.])|\[.+?\]',
+      (cardTap == null ? '' : r'\{[^{}]+\}|') +
+          r'See (?:[Rr]ule )?(\d+(?:\.?[\w\d]\.?)+).+?(?= for )?|(?<![\w.])(\d{3,}(?:\.\w+)+\.?)(?![\w.])|\[.+?\]',
       multiLine: true,
       dotAll: true,
     );
@@ -204,7 +208,16 @@ class RuleWidget extends StatelessWidget {
       final baseStyle = getExampleRange(match.start) == null
           ? bodyStyle
           : exampleStyle;
-      if (text.startsWith('[')) {
+      if (text.startsWith('{') && cardTap != null) {
+        final cardName = text.substring(1, text.length - 1);
+        fragments.add(
+          TextSpan(
+            text: cardName,
+            style: baseStyle.copyWith(color: highlight),
+            recognizer: TapGestureRecognizer()..onTap = () => cardTap(cardName),
+          ),
+        );
+      } else if (text.startsWith('[')) {
         final isPenalty = penalties.any((p) => text.contains(p));
         final penaltyStyle = baseStyle.copyWith(
           fontWeight: FontWeight.bold,

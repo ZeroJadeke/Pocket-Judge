@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' hide Stack;
 import 'package:localstorage/localstorage.dart';
+import 'package:pocket_judge/card_search/card_search_view.dart';
 import 'package:pocket_judge/preferences_state.dart';
 import 'package:pocket_judge/utils/exit_confirmation.dart';
 import 'package:pocket_judge/utils/extensions/context_extensions.dart';
@@ -100,6 +101,17 @@ class _CoreRulesViewState extends State<CoreRulesView> {
       }
     }
 
+    void cardLinkCallback(String cardName) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => CardSearchView(
+            title: 'Card Search',
+            initialSearch: 'name:"$cardName"',
+          ),
+        ),
+      );
+    }
+
     _filteredRules = context.select<CoreRulesViewModel, List<RuleModel>>(
       (vm) => vm.rules,
     );
@@ -171,6 +183,7 @@ class _CoreRulesViewState extends State<CoreRulesView> {
                     shouldIndent: !_viewModel.isFiltered,
                     searchQuery: _textController.text,
                     highlightSearchMatches: highlightSearchMatches,
+                    onCardTap: cardLinkCallback,
                   );
                 },
               ),

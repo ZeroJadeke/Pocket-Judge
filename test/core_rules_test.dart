@@ -58,6 +58,93 @@ void main() {
     }
   });
 
+  testWidgets('colors and links card names in curly braces', (
+    WidgetTester tester,
+  ) async {
+    String? linkedCard;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: RuleWidget(
+            model: const RuleModel(
+              number: '123.',
+              text: 'Play {Defiant Dance} now.',
+            ),
+            callback: (_, _) {},
+            onCardTap: (cardName) => linkedCard = cardName,
+          ),
+        ),
+      ),
+    );
+
+    final richText = tester.widget<RichText>(find.byType(RichText));
+    final cardSpan = (richText.text as TextSpan).children!
+        .whereType<TextSpan>()
+        .singleWhere((span) => span.text == 'Defiant Dance');
+
+    expect(richText.text.toPlainText(), '123. Play Defiant Dance now.');
+    expect(cardSpan.style?.color, highlight);
+    expect(cardSpan.style?.backgroundColor, isNull);
+    expect(cardSpan.recognizer, isA<TapGestureRecognizer>());
+
+    (cardSpan.recognizer! as TapGestureRecognizer).onTap!();
+    expect(linkedCard, 'Defiant Dance');
+  });
+
+  testWidgets('links a card subtitle together with its name', (
+    WidgetTester tester,
+  ) async {
+    String? linkedCard;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: RuleWidget(
+            model: const RuleModel(
+              number: '123.',
+              text: 'Play {Warwick, Hunter} now.',
+            ),
+            callback: (_, _) {},
+            onCardTap: (cardName) => linkedCard = cardName,
+          ),
+        ),
+      ),
+    );
+
+    final richText = tester.widget<RichText>(find.byType(RichText));
+    final cardSpan = (richText.text as TextSpan).children!
+        .whereType<TextSpan>()
+        .singleWhere((span) => span.text == 'Warwick, Hunter');
+
+    expect(richText.text.toPlainText(), '123. Play Warwick, Hunter now.');
+    expect(cardSpan.style?.color, highlight);
+    expect(cardSpan.style?.backgroundColor, isNull);
+    expect(cardSpan.recognizer, isA<TapGestureRecognizer>());
+
+    (cardSpan.recognizer! as TapGestureRecognizer).onTap!();
+    expect(linkedCard, 'Warwick, Hunter');
+  });
+
+  testWidgets('preserves curly-braced text without a card-link callback', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: RuleWidget(
+            model: const RuleModel(
+              number: '123.',
+              text: 'Play {Defiant Dance} now.',
+            ),
+            callback: (_, _) {},
+          ),
+        ),
+      ),
+    );
+
+    final richText = tester.widget<RichText>(find.byType(RichText));
+    expect(richText.text.toPlainText(), '123. Play {Defiant Dance} now.');
+  });
+
   testWidgets('can disable search match highlighting', (
     WidgetTester tester,
   ) async {

@@ -11,7 +11,7 @@ const Color reddish = Color(0xffca3b70);
 const Color grayish = Color(0xff717171);
 const Color yellowish = Color(0xff90b236);
 const Color example = Color(0xff808080);
-const Color highlit = Color(0xff000000);
+const Color highlit = Color(0xff000000); //why the hell did i name this 'highlit' 
 const Color highlight = Color(0xffc45900);
 const Color accentOrange = Color(0xffEC7D24);
 

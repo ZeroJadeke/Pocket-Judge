@@ -11,9 +11,10 @@ import 'card.dart' hide Text;
 import 'card_widget.dart';
 
 class CardSearchView extends StatefulWidget {
-  const CardSearchView({super.key, required this.title});
+  const CardSearchView({super.key, required this.title, this.initialSearch});
 
   final String title;
+  final String? initialSearch;
 
   @override
   State<CardSearchView> createState() => _CardSearchViewState();
@@ -30,6 +31,15 @@ class _CardSearchViewState extends State<CardSearchView> {
     super.initState();
     _scrollController = ItemScrollController();
     _textController = TextEditingController();
+
+    final initialSearch = widget.initialSearch;
+    if (initialSearch != null && initialSearch.isNotEmpty) {
+      _textController.text = initialSearch;
+      Provider.of<SearchViewModel>(
+        context,
+        listen: false,
+      ).search(initialSearch);
+    }
   }
 
   @override
