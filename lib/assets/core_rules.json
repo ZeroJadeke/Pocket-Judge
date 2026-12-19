@@ -2037,7 +2037,7 @@
   },
   {
     "number": "185.3.a.2.",
-    "text": "Tokens can have costs appended to them via applied Layer effects. Example: {Deceiver}’s conquer effect creates a 0 [M] {Reflection} unit token and applies a copy effect to that token. The copy effect will append all copyable traits, including the cost of the unit to be copied. This appends a cost to the {Reflection} token."
+    "text": "Tokens can have costs appended to them via applied Layer effects. Example: {Deceiver}’s conquer effect creates a 0 [M] Reflection unit token and applies a copy effect to that token. The copy effect will append all copyable traits, including the cost of the unit to be copied. This appends a cost to the Reflection token."
   },
   {
     "number": "185.3.b.",
@@ -2065,11 +2065,11 @@
   },
   {
     "number": "187.2.",
-    "text": "A 3 [M] {Sprite} token with Temporary is a domainless unit token with 3 Might, the Fae tag, and the Temporary keyword. See rule 816. Temporary for more information."
+    "text": "A 3 [M] Sprite token with Temporary is a domainless unit token with 3 Might, the Fae tag, and the Temporary keyword. See rule 816. Temporary for more information."
   },
   {
     "number": "187.3.",
-    "text": "A 2 [M] {Sand Soldier} token is a domainless unit token with 2 Might and the Shurima tag."
+    "text": "A 2 [M] Sand Soldier token is a domainless unit token with 2 Might and the Shurima tag."
   },
   {
     "number": "187.4.",
@@ -2077,11 +2077,11 @@
   },
   {
     "number": "187.5.",
-    "text": "A {Gold} gear token is a domainless gear token with “[Reaction][>] Kill this, [E]: [Add] [A].\""
+    "text": "A Gold gear token is a domainless gear token with “[Reaction][>] Kill this, [E]: [Add] [A].\""
   },
   {
     "number": "187.6.",
-    "text": "A 0 [M] {Reflection} token is a domainless unit token with 0 Might."
+    "text": "A 0 [M] Reflection token is a domainless unit token with 0 Might."
   },
   {
     "number": "187.7.",
@@ -2089,11 +2089,11 @@
   },
   {
     "number": "187.8.",
-    "text": "A {Brush} battlefield token is a domainless battlefield token with “Bird, Cat, Dog, Poro, and Ivern units here have +1 [M]\" and “When you score here, you may replace this with the battlefield it replaced.\""
+    "text": "A Brush battlefield token is a domainless battlefield token with “Bird, Cat, Dog, Poro, and Ivern units here have +1 [M]\" and “When you score here, you may replace this with the battlefield it replaced.\""
   },
   {
     "number": "187.9.",
-    "text": "The {Baron Pit} battlefield token is a domainless battlefield token with “Units can move here from anywhere.\""
+    "text": "The Baron Pit battlefield token is a domainless battlefield token with “Units can move here from anywhere.\""
   },
   {
     "number": "187.10.",
@@ -2481,7 +2481,7 @@
   },
   {
     "number": "206.",
-    "text": "Effects that need to determine a card or token’s cost for any purpose always use its printed—or if a copy effect is applied, copied—cost, even if that cost is increased, decreased, or ignored as the card is played. Example: {Sky Splitter} is a spell that costs [8] and says in part “This spell's Energy cost is reduced by the highest Might among units you control.\" {Lux, Illuminated} is a unit that says “When you play a spell that costs 5 or more, give me +3 [M] this turn.\" If a player who controls Lux plays {Sky Splitter}, Lux’s ability will trigger, regardless of how much was actually paid for {Sky Splitter}. Example: {Defy} is a spell which reads “Counter a spell that costs no more than [4] and no more than [A].\" {Rocket Barrage} is a spell that costs [4][C] and has a Repeat cost of [4][C]. {Rocket Barrage} is a legal target for {Defy} even if {Rocket Barrage}’s Repeat cost is paid, because {Defy} only checks the printed or copied cost of its target. Example: {Atakhan} is a unit that reads in part “You may kill a friendly unit as an additional cost to play me. If you do, I cost [1] less for each Energy it costs and [Y] less for each Power it costs.\" If a player plays {Atakhan} and chooses to kill a {Reflection} token that is currently a copy of {Noxus Hopeful}, {Atakhan} will cost [4] less."
+    "text": "Effects that need to determine a card or token’s cost for any purpose always use its printed—or if a copy effect is applied, copied—cost, even if that cost is increased, decreased, or ignored as the card is played. Example: {Sky Splitter} is a spell that costs [8] and says in part “This spell's Energy cost is reduced by the highest Might among units you control.\" {Lux, Illuminated} is a unit that says “When you play a spell that costs 5 or more, give me +3 [M] this turn.\" If a player who controls Lux plays {Sky Splitter}, Lux’s ability will trigger, regardless of how much was actually paid for {Sky Splitter}. Example: {Defy} is a spell which reads “Counter a spell that costs no more than [4] and no more than [A].\" {Rocket Barrage} is a spell that costs [4][C] and has a Repeat cost of [4][C]. {Rocket Barrage} is a legal target for {Defy} even if {Rocket Barrage}’s Repeat cost is paid, because {Defy} only checks the printed or copied cost of its target. Example: {Atakhan} is a unit that reads in part “You may kill a friendly unit as an additional cost to play me. If you do, I cost [1] less for each Energy it costs and [Y] less for each Power it costs.\" If a player plays {Atakhan} and chooses to kill a Reflection token that is currently a copy of {Noxus Hopeful}, {Atakhan} will cost [4] less."
   },
   {
     "number": "206.1.",
@@ -4033,7 +4033,7 @@
   },
   {
     "number": "359.3.f.3.",
-    "text": "Some information used by triggered abilities is referenced from the trigger condition of the ability. This information is checked when the trigger condition is fulfilled. Example: {Lillia, Fae Fawn} reads “when I move from a location, play a 3 [M] {Sprite} token with Temporary there.\" If Lillia moves to a battlefield, her triggered ability will be placed on the chain and it will note the location she moved from when it does so. If she moves to a non-board zone in reaction to the triggered ability on the chain, it will not affect where the {Sprite} token will be played when the triggered ability resolves."
+    "text": "Some information used by triggered abilities is referenced from the trigger condition of the ability. This information is checked when the trigger condition is fulfilled. Example: {Lillia, Fae Fawn} reads “when I move from a location, play a 3 [M] Sprite token with Temporary there.\" If Lillia moves to a battlefield, her triggered ability will be placed on the chain and it will note the location she moved from when it does so. If she moves to a non-board zone in reaction to the triggered ability on the chain, it will not affect where the Sprite token will be played when the triggered ability resolves."
   },
   {
     "number": "359.3.f.3.a.",
@@ -4137,7 +4137,7 @@
   },
   {
     "number": "369.3.",
-    "text": "Replacement Effects that apply to a unit as it enters the Board can be identified by describing how the unit enters, or by describing a game action that occurs “as\" a unit enters. Example: {Master Yi, Honed} reads “I enter ready.\" This applies a replacement effect to the way that units normally enter. The event of him entering exhausted is replaced by one where he enters ready. Example: {Baron Nashor} reads “As you play me, add the {Baron Pit} battlefield token to the board if it's not there already. If you do, I enter there.\" The last sentence of his ability is a replacement effect that replaces the event of him entering at his original play location with him entering at the {Baron Pit} if it was created."
+    "text": "Replacement Effects that apply to a unit as it enters the Board can be identified by describing how the unit enters, or by describing a game action that occurs “as\" a unit enters. Example: {Master Yi, Honed} reads “I enter ready.\" This applies a replacement effect to the way that units normally enter. The event of him entering exhausted is replaced by one where he enters ready. Example: {Baron Nashor} reads “As you play me, add the Baron Pit battlefield token to the board if it's not there already. If you do, I enter there.\" The last sentence of his ability is a replacement effect that replaces the event of him entering at his original play location with him entering at the Baron Pit if it was created."
   },
   {
     "number": "370.",
@@ -4249,7 +4249,7 @@
   },
   {
     "number": "375.",
-    "text": "If an event that a Replacement Effect applies to would be modified by the Game Effect that generated that event, or the results of that event would be modified by a Game Action from a linked ability that references the replaced event, the Replacement Effect will inherit those modifications. Example: {Treasure Hunter} reads “When I move, play a {Gold} gear token exhausted.\" A Replacement Effect that says “if you would play a token gear, play that token and an additional copy instead\" is applied to the event of the {Gold} gear token being played. The additional copy will also be exhausted, as it inherits the “exhausted\" modification. Example: Another Replacement Effect says “if you would play a token, draw 1 instead.\" The modification from {Treasure Hunter}’s ability cannot apply, so we ignore it. Example: A spell reads “play a ready 3 [M] Mech token. Then do this: Give it Temporary.\" A Replacement Effect that says “if you would play a unit token, play that token and a 1 [M] Recruit token instead\" is applied to the event of the Mech token being made. The Recruit token enters ready and is given Temporary."
+    "text": "If an event that a Replacement Effect applies to would be modified by the Game Effect that generated that event, or the results of that event would be modified by a Game Action from a linked ability that references the replaced event, the Replacement Effect will inherit those modifications. Example: {Treasure Hunter} reads “When I move, play a Gold gear token exhausted.\" A Replacement Effect that says “if you would play a token gear, play that token and an additional copy instead\" is applied to the event of the Gold gear token being played. The additional copy will also be exhausted, as it inherits the “exhausted\" modification. Example: Another Replacement Effect says “if you would play a token, draw 1 instead.\" The modification from {Treasure Hunter}’s ability cannot apply, so we ignore it. Example: A spell reads “play a ready 3 [M] Mech token. Then do this: Give it Temporary.\" A Replacement Effect that says “if you would play a unit token, play that token and a 1 [M] Recruit token instead\" is applied to the event of the Mech token being made. The Recruit token enters ready and is given Temporary."
   },
   {
     "number": "376.",
@@ -6269,7 +6269,7 @@
   },
   {
     "number": "439.1.a.",
-    "text": "The replacing token is treated as the same Game Object as the card or token it replaced for the purposes of Game Effects that target or reference that game object. Example: A player with {Green Father} as their legend conquers {Navori Fighting Pit}. They choose to place the {Green Father} conquer effect on the chain after the {Navori Fighting Pit} conquer effect. When the {Green Father} trigger resolves, {Navori Fighting Pit} is replaced with {Brush}. Although the {Navori Fighting Pit} has been replaced, the “here\" in its triggered ability still can have its information referenced, because the {Brush} inherited all statuses and conditions. The unit {Navori Fighting Pit}’s triggered ability has targeted will still be a legal target on resolution."
+    "text": "The replacing token is treated as the same Game Object as the card or token it replaced for the purposes of Game Effects that target or reference that game object. Example: A player with {Green Father} as their legend conquers {Navori Fighting Pit}. They choose to place the {Green Father} conquer effect on the chain after the {Navori Fighting Pit} conquer effect. When the {Green Father} trigger resolves, {Navori Fighting Pit} is replaced with Brush. Although the {Navori Fighting Pit} has been replaced, the “here\" in its triggered ability still can have its information referenced, because the Brush inherited all statuses and conditions. The unit {Navori Fighting Pit}’s triggered ability has targeted will still be a legal target on resolution."
   },
   {
     "number": "439.2.",
@@ -7205,7 +7205,7 @@
   },
   {
     "number": "479.1.b.",
-    "text": "When a Copy effect is applied to a Game Object, the traits specified by the Copy Effect replace or are added to the Copyable Traits of the Game Object being Copied as specified by the effect. If no traits are specified by a Copy Effect, all traits of the Game Object are replaced with those of the Copied Game Object. Example: A player triggers Leblanc, {Deceiver}’s hold effect and plays a {Reflection} token, making it a copy of {Honest Broker}. That player then plays {Mirror Image}, targeting the {Reflection} token. When the {Mirror Image} {Reflection} token is played, it copies all of the copyable traits of the original {Reflection} token - which are currently those of {Honest Broker} which it is a copy of. That player will have three units named {Honest Broker} in play, two of which are token Copies with Temporary."
+    "text": "When a Copy effect is applied to a Game Object, the traits specified by the Copy Effect replace or are added to the Copyable Traits of the Game Object being Copied as specified by the effect. If no traits are specified by a Copy Effect, all traits of the Game Object are replaced with those of the Copied Game Object. Example: A player triggers Leblanc, {Deceiver}’s hold effect and plays a Reflection token, making it a copy of {Honest Broker}. That player then plays {Mirror Image}, targeting the Reflection token. When the {Mirror Image} Reflection token is played, it copies all of the copyable traits of the original Reflection token - which are currently those of {Honest Broker} which it is a copy of. That player will have three units named {Honest Broker} in play, two of which are token Copies with Temporary."
   },
   {
     "number": "479.1.b.1.",
@@ -9409,7 +9409,7 @@
   },
   {
     "number": "820.1.d.1.",
-    "text": "When the additional cost is paid, the effect of the spell or ability, upon resolution, will be performed an additional time. Example: Desert’s Call is a spell with [Repeat] [2] and “Play a 2 [M] {Sand Soldier} unit token.\" If its controller pays its Repeat cost as they play it, the card’s instruction to play a {Sand Soldier} is executed twice, as though the card says “Play a 2 [M] {Sand Soldier} unit token. Play a 2 [M] {Sand Soldier} unit token.\" Example: A unit reads in part “When I attack or defend, you may deal damage equal to my Might to an enemy unit here,\" and “My abilities have [Repeat] — Discard 1.\" When its ability triggers, if its controller pays the Repeat cost as they play it, the ability’s instruction to deal damage equal to the unit’s Might is executed twice, as though the ability says “Deal damage equal to my Might to an enemy unit here. Deal damage equal to my Might to an enemy unit here.\""
+    "text": "When the additional cost is paid, the effect of the spell or ability, upon resolution, will be performed an additional time. Example: Desert’s Call is a spell with [Repeat] [2] and “Play a 2 [M] Sand Soldier unit token.\" If its controller pays its Repeat cost as they play it, the card’s instruction to play a Sand Soldier is executed twice, as though the card says “Play a 2 [M] Sand Soldier unit token. Play a 2 [M] Sand Soldier unit token.\" Example: A unit reads in part “When I attack or defend, you may deal damage equal to my Might to an enemy unit here,\" and “My abilities have [Repeat] — Discard 1.\" When its ability triggers, if its controller pays the Repeat cost as they play it, the ability’s instruction to deal damage equal to the unit’s Might is executed twice, as though the ability says “Deal damage equal to my Might to an enemy unit here. Deal damage equal to my Might to an enemy unit here.\""
   },
   {
     "number": "820.1.d.2.",
