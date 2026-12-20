@@ -1,12 +1,16 @@
 import 'dart:io';
 
+import 'package:flutter/material.dart' hide Text;
+import 'package:flutter/widgets.dart' as widgets;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:isar_community/isar.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:pocket_judge/card_search/card.dart';
+import 'package:pocket_judge/card_search/card_search_view.dart';
 import 'package:pocket_judge/card_search/card_search_viewmodel.dart';
 import 'package:pocket_judge/utils/hashing.dart';
+import 'package:provider/provider.dart';
 import 'package:shouldly/shouldly.dart';
 
 class FakePathProviderPlatform extends Fake
@@ -83,6 +87,49 @@ void main() {
     }
   });
 
+  testWidgets('card gallery returns to its originating rule', (tester) async {
+    await tester.pumpWidget(
+      ChangeNotifierProvider<SearchViewModel>.value(
+        value: vm,
+        child: MaterialApp(
+          home: Builder(
+            builder: (context) => Scaffold(
+              body: TextButton(
+                onPressed: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
+                      builder: (_) => const CardSearchView(
+                        title: 'Card Search',
+                        backToRuleNumber: '123.',
+                      ),
+                    ),
+                  );
+                },
+                child: const widgets.Text('Open gallery'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.text('Open gallery'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Go back to 123.'), findsOneWidget);
+    final galleryScaffold = tester.widget<Scaffold>(find.byType(Scaffold).last);
+    expect(galleryScaffold.floatingActionButton, isA<FloatingActionButton>());
+    final scrollView = tester.widget<SingleChildScrollView>(
+      find.byType(SingleChildScrollView),
+    );
+    expect(scrollView.padding, const EdgeInsets.only(bottom: 96));
+    await tester.tap(find.text('Go back to 123.'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Open gallery'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   group('Simple name tests', () {
     final card1 = CardModel.test()..name = 'Foo';
     final card2 = CardModel.test()..name = 'Bar';
@@ -106,6 +153,46 @@ void main() {
       ('foo', [card1]),
       ('n:foo', [card1]),
       ('name:foo', [card1]),
+    ];
+
+    for (final (input, expected) in testData) {
+      test('input \'$input\' expects $expected', () async {
+        await vm.search(input);
+        vm.cards.should.containAll(expected);
+        vm.cards!.length.should.be(expected.length);
+      });
+    }
+  });
+
+  group('Punctuation in card names', () {
+    final evolutionary = CardModel.test()
+      ..name = "Kai'Sa, Evolutionary"
+      ..attributes.energy = 6;
+    final survivor = CardModel.test()
+      ..name = "Kai'Sa, Survivor"
+      ..attributes.energy = 4;
+    final other = CardModel.test()
+      ..name = 'Kaissa, Evolutionary'
+      ..attributes.energy = 6;
+
+    setUpAll(
+      Function.apply(setupTestIsarData, [
+        [evolutionary, survivor, other],
+      ]),
+    );
+    tearDownAll(resetIsarData);
+
+    final testData = <(String, List<CardModel>)>[
+      ("Kai'sa, Evolutionary", [evolutionary]),
+      ('Kai’Sa, Evolutionary', [evolutionary]),
+      ('name:"Kai’Sa, Evolutionary"', [evolutionary]),
+      ('name:"kaisa evolutionary"', [evolutionary]),
+      ('kaisa', [evolutionary, survivor]),
+      ("n:kai'sa", [evolutionary, survivor]),
+      ('(kaisa e:6) or name:survivor', [evolutionary, survivor]),
+      ('name:"Kai’Sa, Missing"', []),
+      ('name:"Kai’Sa, Missing" or name:survivor', [survivor]),
+      ('name:"!!!"', []),
     ];
 
     for (final (input, expected) in testData) {

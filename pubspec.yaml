@@ -121,6 +121,9 @@ flutter:
   # example:
 
   fonts:
+    - family: RiftboundIcons
+      fonts:
+        - asset: lib/assets/fonts/Riftbound_Icons_Regular.ttf
     - family: Beaufort
       fonts:
         - asset: lib/assets/fonts/BeaufortforLOL-Regular.ttf

@@ -11,9 +11,16 @@ import 'card.dart' hide Text;
 import 'card_widget.dart';
 
 class CardSearchView extends StatefulWidget {
-  const CardSearchView({super.key, required this.title});
+  const CardSearchView({
+    super.key,
+    required this.title,
+    this.initialSearch,
+    this.backToRuleNumber,
+  });
 
   final String title;
+  final String? initialSearch;
+  final String? backToRuleNumber;
 
   @override
   State<CardSearchView> createState() => _CardSearchViewState();
@@ -30,6 +37,15 @@ class _CardSearchViewState extends State<CardSearchView> {
     super.initState();
     _scrollController = ItemScrollController();
     _textController = TextEditingController();
+
+    final initialSearch = widget.initialSearch;
+    if (initialSearch != null && initialSearch.isNotEmpty) {
+      _textController.text = initialSearch;
+      Provider.of<SearchViewModel>(
+        context,
+        listen: false,
+      ).search(initialSearch);
+    }
   }
 
   @override
@@ -86,6 +102,30 @@ class _CardSearchViewState extends State<CardSearchView> {
     final filteredCards = context.select<SearchViewModel, List<CardModel>?>(
       (vm) => vm.cards,
     );
+    final backToRuleNumber = widget.backToRuleNumber;
+    final returnButton = backToRuleNumber == null
+        ? null
+        : FloatingActionButton.extended(
+            onPressed: () => Navigator.of(context).pop(),
+            backgroundColor: context.colorScheme.inversePrimary,
+            label: Row(
+              children: [
+                FittedBox(
+                  child: Text(
+                    'Go back to $backToRuleNumber',
+                    style: context.textTheme.bodyMedium!.copyWith(
+                      color: context.colorScheme.secondary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Icon(
+                  Icons.navigate_before,
+                  color: context.colorScheme.secondary,
+                ),
+              ],
+            ),
+          );
     Widget body;
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -96,6 +136,7 @@ class _CardSearchViewState extends State<CardSearchView> {
 
     if (filteredCards?.isEmpty ?? true) {
       body = SingleChildScrollView(
+        padding: EdgeInsets.only(bottom: returnButton == null ? 0 : 96),
         child: Column(
           children: [
             if (filteredCards != null && _viewModel.searchString.isNotEmpty)
@@ -117,6 +158,7 @@ class _CardSearchViewState extends State<CardSearchView> {
         child: Padding(
           padding: EdgeInsetsGeometry.only(top: 7),
           child: ScrollablePositionedList.separated(
+            padding: EdgeInsets.only(bottom: returnButton == null ? 0 : 96),
             itemScrollController: _scrollController,
             separatorBuilder: (context, index) => const SizedBox(height: 12),
             itemCount: filteredCards!.length,
@@ -135,6 +177,12 @@ class _CardSearchViewState extends State<CardSearchView> {
       );
     }
 
-    return AppWrapper(title: widget.title, searchBar: searchBar, body: body);
+    return AppWrapper(
+      title: widget.title,
+      searchBar: searchBar,
+      fab: returnButton,
+      extendBodyBehindFab: returnButton != null,
+      body: body,
+    );
   }
 }

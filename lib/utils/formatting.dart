@@ -34,6 +34,7 @@ List<InlineSpan> formatCardText(
   String relevantText,
   BuildContext context, {
   bool isReminderText = false,
+  double? keywordFontSize,
 }) {
   List<InlineSpan> prettified = [];
 
@@ -51,10 +52,16 @@ List<InlineSpan> formatCardText(
     final text = match.group(0)!;
 
     // Doing this split to account for e.g. 'Assault 2'
-    final word = text
-        .split(RegExp(r'[ \[]'))
-        .removeEmpties()[0]
-        .replaceAll(RegExp(r'[\[\]]'), '');
+    final rawAbility = text.startsWith('[')
+        ? text.substring(1, text.indexOf(']'))
+        : null;
+    final ranklessAbility = rawAbility?.replaceFirst(RegExp(r' \d+$'), '');
+    final word = ranklessAbility != null && isAbilityKeyword(ranklessAbility)
+        ? ranklessAbility
+        : text
+              .split(RegExp(r'[ \[]'))
+              .removeEmpties()[0]
+              .replaceAll(RegExp(r'[\[\]]'), '');
 
     textStyle = isAbilityKeyword(word)
         ? context.textTheme.bodyMedium!.copyWith(fontWeight: FontWeight.bold)
@@ -82,6 +89,7 @@ List<InlineSpan> formatCardText(
           text.substring(1, text.length - 1),
           context,
           isReminderText: true,
+          keywordFontSize: keywordFontSize,
         ),
       );
       prettified.add(TextSpan(text: ')', style: textStyle));
@@ -99,19 +107,28 @@ List<InlineSpan> formatCardText(
             .toUpperCase();
         prettified.add(
           WidgetSpan(
-            child: ClipPath(
-              clipper: MyCustomClipper(),
-              child: Container(
-                color: getAbilityColor(word, context),
-                child: RichText(
-                  textScaler: MediaQuery.textScalerOf(context),
-                  text: TextSpan(
-                    text: '  $formatted   ',
-                    style: textStyle.copyWith(
-                      color: textColor,
-                      fontFamily: molde,
-                      fontWeight: FontWeight.normal,
-                      fontStyle: FontStyle.normal,
+            child: Transform.translate(
+              offset: const Offset(-2, 0),
+              child: ClipPath(
+                clipper: MyCustomClipper(),
+                child: Container(
+                  color: getAbilityColor(word, context),
+                  padding: const EdgeInsets.only(left: 2),
+                  child: Transform.translate(
+                    offset: const Offset(-1, 0),
+                    child: RichText(
+                      // WidgetSpan already scales its child.
+                      textScaler: TextScaler.noScaling,
+                      text: TextSpan(
+                        text: '  $formatted   ',
+                        style: textStyle.copyWith(
+                          color: textColor,
+                          fontSize: keywordFontSize,
+                          fontFamily: molde,
+                          fontWeight: FontWeight.normal,
+                          fontStyle: FontStyle.normal,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -125,18 +142,26 @@ List<InlineSpan> formatCardText(
             child: Transform(
               transform: Matrix4.skewX(-0.2),
               alignment: Alignment.bottomLeft,
-              child: Container(
-                color: getAbilityColor(word, context),
-                child: RichText(
-                  textScaler: MediaQuery.textScalerOf(context),
-                  text: TextSpan(
-                    text:
-                        ' ${relevantText.substring(match.start + 1, match.end - 1).toUpperCase()} ',
-                    style: textStyle.copyWith(
-                      color: textColor,
-                      fontFamily: molde,
-                      fontWeight: FontWeight.normal,
-                      fontStyle: FontStyle.normal,
+              child: Transform.translate(
+                offset: const Offset(-1, 0),
+                child: Container(
+                  color: getAbilityColor(word, context),
+                  padding: const EdgeInsets.only(left: 1),
+                  child: Transform.translate(
+                    offset: const Offset(-1, 0),
+                    child: RichText(
+                      textScaler: TextScaler.noScaling,
+                      text: TextSpan(
+                        text:
+                            ' ${relevantText.substring(match.start + 1, match.end - 1).toUpperCase()} ',
+                        style: textStyle.copyWith(
+                          color: textColor,
+                          fontSize: keywordFontSize,
+                          fontFamily: molde,
+                          fontWeight: FontWeight.normal,
+                          fontStyle: FontStyle.normal,
+                        ),
+                      ),
                     ),
                   ),
                 ),
