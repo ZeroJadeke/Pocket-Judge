@@ -4,7 +4,10 @@ import 'package:pocket_judge/utils/map_helpers.dart';
 
 const String beaufort = 'Beaufort';
 const String molde = 'Molde';
+const String riftboundIcons = 'RiftboundIcons';
 const String spiegel = 'Spiegel';
+
+const double backerSize = 12; //make sure this scales with the accessibility options 
 
 const Color greenish = Color(0xff157661);
 const Color reddish = Color(0xffca3b70);
@@ -81,6 +84,8 @@ final Map<String, Color> _abilityColors = createMultiKeyMap({
 String getAbilitiesRegExp() {
   return r'\[.+?(?:\b \d+)?\](?:\[>\])?';
 }
+
+Iterable<String> getAbilityKeywords() => _abilityColors.keys;
 
 bool isAbilityKeyword(String ability) {
   return _abilityColors.keys.any((x) => x == ability);

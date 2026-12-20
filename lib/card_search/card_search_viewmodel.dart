@@ -48,7 +48,10 @@ class SearchViewModel extends ChangeNotifier {
 
     final parser = SearchParserDefinition().build();
     final Result result = parser.parse(search);
-    final query = IsarQueryBuilder.buildQuery(isar.cardModels, result.value);
+    final query = await IsarQueryBuilder.buildQuery(
+      isar.cardModels,
+      result.value,
+    );
 
     _iterable = await query.findAll();
 

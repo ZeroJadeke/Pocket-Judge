@@ -119,6 +119,9 @@ class _CoreRulesViewState extends State<CoreRulesView> {
     final highlightSearchMatches = context.select<PreferencesState, bool>(
       (preferences) => preferences.isSearchHighlightEnabled,
     );
+    final isCoreRulesFormattingEnabled = context.select<PreferencesState, bool>(
+      (preferences) => preferences.isCoreRulesFormattingEnabled,
+    );
 
     void jump() {
       final jump = _history.pop();
@@ -182,6 +185,7 @@ class _CoreRulesViewState extends State<CoreRulesView> {
                   return RuleWidget(
                     model: rule,
                     callback: linkCallback,
+                    useRiftboundIcons: isCoreRulesFormattingEnabled,
                     shouldIndent: !_viewModel.isFiltered,
                     searchQuery: _textController.text,
                     highlightSearchMatches: highlightSearchMatches,

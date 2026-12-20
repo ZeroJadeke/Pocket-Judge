@@ -8,6 +8,7 @@ class PreferencesState with ChangeNotifier {
   double _textScaleFactor = 1;
   bool _isSearchHighlightEnabled = true;
   bool _isExitConfirmationEnabled = false;
+  bool _isCoreRulesFormattingEnabled = true;
 
   PreferencesState() {
     initialized = _loadPreferences();
@@ -21,6 +22,8 @@ class PreferencesState with ChangeNotifier {
         _preferences.getBool(Keys.searchHighlight) ?? true;
     _isExitConfirmationEnabled =
         _preferences.getBool(Keys.exitConfirmation) ?? false;
+    _isCoreRulesFormattingEnabled =
+        _preferences.getBool(Keys.coreRulesFormatting) ?? true;
     notifyListeners();
   }
 
@@ -28,6 +31,7 @@ class PreferencesState with ChangeNotifier {
   double get textScaleFactor => _textScaleFactor;
   bool get isSearchHighlightEnabled => _isSearchHighlightEnabled;
   bool get isExitConfirmationEnabled => _isExitConfirmationEnabled;
+  bool get isCoreRulesFormattingEnabled => _isCoreRulesFormattingEnabled;
 
   Future<void> _savePreference(Future<bool> save, String key) async {
     if (!await save) {
@@ -77,6 +81,16 @@ class PreferencesState with ChangeNotifier {
     _isExitConfirmationEnabled = isEnabled;
     notifyListeners();
   }
+
+  Future<void> setCoreRulesFormattingEnabled(bool isEnabled) async {
+    await initialized;
+    await _savePreference(
+      _preferences.setBool(Keys.coreRulesFormatting, isEnabled),
+      Keys.coreRulesFormatting,
+    );
+    _isCoreRulesFormattingEnabled = isEnabled;
+    notifyListeners();
+  }
 }
 
 class Keys {
@@ -84,4 +98,5 @@ class Keys {
   static const textScaleFactor = 'TextScaleFactor';
   static const searchHighlight = 'SearchHighlight';
   static const exitConfirmation = 'ExitConfirmation';
+  static const coreRulesFormatting = 'CoreRulesFormatting';
 }

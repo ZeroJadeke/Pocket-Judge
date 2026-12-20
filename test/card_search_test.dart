@@ -164,6 +164,46 @@ void main() {
     }
   });
 
+  group('Punctuation in card names', () {
+    final evolutionary = CardModel.test()
+      ..name = "Kai'Sa, Evolutionary"
+      ..attributes.energy = 6;
+    final survivor = CardModel.test()
+      ..name = "Kai'Sa, Survivor"
+      ..attributes.energy = 4;
+    final other = CardModel.test()
+      ..name = 'Kaissa, Evolutionary'
+      ..attributes.energy = 6;
+
+    setUpAll(
+      Function.apply(setupTestIsarData, [
+        [evolutionary, survivor, other],
+      ]),
+    );
+    tearDownAll(resetIsarData);
+
+    final testData = <(String, List<CardModel>)>[
+      ("Kai'sa, Evolutionary", [evolutionary]),
+      ('Kai’Sa, Evolutionary', [evolutionary]),
+      ('name:"Kai’Sa, Evolutionary"', [evolutionary]),
+      ('name:"kaisa evolutionary"', [evolutionary]),
+      ('kaisa', [evolutionary, survivor]),
+      ("n:kai'sa", [evolutionary, survivor]),
+      ('(kaisa e:6) or name:survivor', [evolutionary, survivor]),
+      ('name:"Kai’Sa, Missing"', []),
+      ('name:"Kai’Sa, Missing" or name:survivor', [survivor]),
+      ('name:"!!!"', []),
+    ];
+
+    for (final (input, expected) in testData) {
+      test('input \'$input\' expects $expected', () async {
+        await vm.search(input);
+        vm.cards.should.containAll(expected);
+        vm.cards!.length.should.be(expected.length);
+      });
+    }
+  });
+
   group('Simple classification tests', () {
     group('Domain', () {
       final fury = CardModel.test()

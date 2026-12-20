@@ -625,7 +625,7 @@
   },
   {
     "number": "124.2.",
-    "text": "A Game Object can have any of the following statuses (non-exhaustive): Attached, Attacking, Buffed, Banished, Controlled, Defending, {Empowered}, Equipped, Exhausted, Facedown, Readied, Replaced, Revealed, Stunned, and any applied Layer effects."
+    "text": "A Game Object can have any of the following statuses (non-exhaustive): Attached, Attacking, Buffed, Banished, Controlled, Defending,  Empowered, Equipped, Exhausted, Facedown, Readied, Replaced, Revealed, Stunned, and any applied Layer effects."
   },
   {
     "number": "125.",
@@ -773,7 +773,7 @@
   },
   {
     "number": "132.4.",
-    "text": "Some cards have both a short name and a subtitle. For all purposes, including rules and deckbuilding, such a card’s name is “[Short Name], [Subtitle]\". Example: Kai’Sa, Evolutionary and Kai’Sa, Survivor both have the short name Kai’Sa, but they have different names. You can include 3 of each in your deck under normal deckbuilding rules. If one of them is your Chosen Champion, the other is not."
+    "text": "Some cards have both a short name and a subtitle. For all purposes, including rules and deckbuilding, such a card’s name is “[Short Name], [Subtitle]\". Example: {Kai’Sa, Evolutionary} and {Kai’Sa, Survivor} both have the short name Kai’Sa, but they have different names. You can include 3 of each in your deck under normal deckbuilding rules. If one of them is your Chosen Champion, the other is not."
   },
   {
     "number": "133.",
@@ -965,7 +965,7 @@
   },
   {
     "number": "135.2.b.5.b.",
-    "text": "If a conditional clause appears in instructions prior to one or more clauses with multiple instructions, that condition applies to all instructions in subsequent clauses in the same sentence. Example: A spell reads in part “If you’ve gained a point this turn, draw 1, then discard 1.\" In order for either of the instructions that follow the “If you’ve gained a point this turn,\" conditional clause to execute, the condition must be true. Example: {Rogue Assassin} is a legend that reads in part “[Action][>] [E]: If it's your turn, move a friendly unit in a showdown to base and if I'm [{Empowered}], ready it.\" The first conditional clause in the activated ability applies to all subsequent instructions in the same sentence. The second conditional clause, “if I’m [{Empowered}],\" only applies to the instruction that immediately follows it."
+    "text": "If a conditional clause appears in instructions prior to one or more clauses with multiple instructions, that condition applies to all instructions in subsequent clauses in the same sentence. Example: A spell reads in part “If you’ve gained a point this turn, draw 1, then discard 1.\" In order for either of the instructions that follow the “If you’ve gained a point this turn,\" conditional clause to execute, the condition must be true. Example: {Rogue Assassin} is a legend that reads in part “[Action][>] [E]: If it's your turn, move a friendly unit in a showdown to base and if I'm [Empowered], ready it.\" The first conditional clause in the activated ability applies to all subsequent instructions in the same sentence. The second conditional clause, “if I’m [Empowered],\" only applies to the instruction that immediately follows it."
   },
   {
     "number": "135.2.b.6.",
@@ -1049,7 +1049,7 @@
   },
   {
     "number": "135.2.e.6.c.",
-    "text": "A [C] shorthand on a card with multiple Domains is processed as any power of that card’s Domains. Example: {Defiant Dance} is a Calm and Chaos spell. Its cost is [1][C]. The power component of that cost can be paid with either [G] or [P]. Example: Tibbers is a Fury and Chaos Unit. If Tibbers is granted the Accelerate keyword, the power component of the optional additional cost can be paid with either [R] or [P]."
+    "text": "A [C] shorthand on a card with multiple Domains is processed as any power of that card’s Domains. Example: {Defiant Dance} is a Calm and Chaos spell. Its cost is [1][C]. The power component of that cost can be paid with either [G] or [P]. Example: {Tibbers} is a Fury and Chaos Unit. If {Tibbers} is granted the Accelerate keyword, the power component of the optional additional cost can be paid with either [R] or [P]."
   },
   {
     "number": "135.2.e.7.",
@@ -1705,7 +1705,7 @@
   },
   {
     "number": "164.1.",
-    "text": "There are six Basic Runes, each with a Domain corresponding to its name: {Fury Rune} {Calm Rune} {Mind Rune} {Body Rune} {Chaos Rune} {Order Rune}"
+    "text": "There are six Basic Runes, each with a Domain corresponding to its name: Fury Rune Calm Rune Mind Rune Body Rune Chaos Rune Order Rune"
   },
   {
     "number": "164.2.",
@@ -1945,7 +1945,7 @@
   },
   {
     "number": "178.3.",
-    "text": "A Game Object that is more than one type can be affected by Game Effects that modify or interact with any of its types. Example: A unit that is also a gear can be affected by spells and abilities like {the Ruination} or {Thermo Beam} that say “Kill all units,\" or “Kill all gear.\" A unit that is also a gear can be targeted by spells and abilities like {Vengeance} or {Rocket Barrage} that say “Kill a unit,\" or “Kill a gear.\""
+    "text": "A Game Object that is more than one type can be affected by Game Effects that modify or interact with any of its types. Example: A unit that is also a gear can be affected by spells and abilities like {The Ruination} or {Thermo Beam} that say “Kill all units,\" or “Kill all gear.\" A unit that is also a gear can be targeted by spells and abilities like {Vengeance} or {Rocket Barrage} that say “Kill a unit,\" or “Kill a gear.\""
   },
   {
     "number": "179.",
@@ -2101,7 +2101,7 @@
   },
   {
     "number": "187.11.",
-    "text": "A 0 [M] {Shadow Clone} token is a domainless unit token with 0 Might and “When I attack, you may banish a unit from your trash. If you do, give me [Assault 4] this turn.\" See rule 807. Assault for more information."
+    "text": "A 0 [M] Shadow Clone token is a domainless unit token with 0 Might and “When I attack, you may banish a unit from your trash. If you do, give me [Assault 4] this turn.\" See rule 807. Assault for more information."
   },
   {
     "number": "187.12.",
@@ -2197,7 +2197,7 @@
   },
   {
     "number": "190.6.b.",
-    "text": "While a Battlefield is Uncontrolled, its Abilities are also Uncontrolled unless that ability indicates a player controls it. If there is no such indication, the Turn Player takes responsibility for adding them to the Chain if applicable, makes all choices required by them unless otherwise specified, and is treated as their Controller if any game rule or effect requires one. Example: The Arena’s Greatest is a battlefield that reads “At the start of each player's first Beginning Phase, that player gains 1 point.\" This ability will usually trigger while the battlefield has no controller. If it does, the Turn Player goes through the steps of adding the ability to the chain and receives priority after doing so, exactly as if they controlled the ability."
+    "text": "While a Battlefield is Uncontrolled, its Abilities are also Uncontrolled unless that ability indicates a player controls it. If there is no such indication, the Turn Player takes responsibility for adding them to the Chain if applicable, makes all choices required by them unless otherwise specified, and is treated as their Controller if any game rule or effect requires one. Example: {The Arena’s Greatest} is a battlefield that reads “At the start of each player's first Beginning Phase, that player gains 1 point.\" This ability will usually trigger while the battlefield has no controller. If it does, the Turn Player goes through the steps of adding the ability to the chain and receives priority after doing so, exactly as if they controlled the ability."
   },
   {
     "number": "190.6.c.",
@@ -2433,7 +2433,7 @@
   },
   {
     "number": "204.1.b.",
-    "text": "On activated abilities, the Base Cost is the resource or instruction written before the “:\". If there are multiple choices for costs to pay for an activated ability before the “:\", the Base Cost is whatever cost the player chooses from among those options. Example: {Legion Marauder} is a unit that reads in part “[Empower] — [1] or [C].\" This is functionally short for “[1] or [C]: Empower me. Play only if not {empowered}.\" When finalizing the ability to the chain, the controller of the chain item will choose one of the base costs to pay. That is the base cost of the ability."
+    "text": "On activated abilities, the Base Cost is the resource or instruction written before the “:\". If there are multiple choices for costs to pay for an activated ability before the “:\", the Base Cost is whatever cost the player chooses from among those options. Example: {Legion Marauder} is a unit that reads in part “[Empower] — [1] or [C].\" This is functionally short for “[1] or [C]: Empower me. Play only if not empowered.\" When finalizing the ability to the chain, the controller of the chain item will choose one of the base costs to pay. That is the base cost of the ability."
   },
   {
     "number": "204.1.c.",
@@ -2453,7 +2453,7 @@
   },
   {
     "number": "204.3.a.",
-    "text": "When Costs within Instructions appear in spells, activated abilities, or in later parts of triggered abilities, the cost must be paid to get the effect during resolution of the spell or ability. Example: Bullet Time is a spell that reads “Pay any amount of [A] to deal that much damage to all enemy units at a battlefield.\" As the spell resolves, its controller pays any amount of [A] as a cost, and deals that much damage to all units at a battlefield as the effect. Example: {Ancient Henge} is a gear that reads “[Reaction][>] [E]: Pay any amount of Energy to Add that much [A].\" As the ability resolves, its controller pays any amount of Energy as a cost, and Adds that much [A] as the effect. Example: {Insightful Investigator} is a unit that reads “When you play me, choose an opponent. They reveal their hand. You may pay 2 XP to choose a card from their hand. If you do, they discard that card and draw 1.\" As the ability resolves, its controller may pay 2 XP as a cost, and chooses a card from that player’s hand as the effect."
+    "text": "When Costs within Instructions appear in spells, activated abilities, or in later parts of triggered abilities, the cost must be paid to get the effect during resolution of the spell or ability. Example: {Bullet Time} is a spell that reads “Pay any amount of [A] to deal that much damage to all enemy units at a battlefield.\" As the spell resolves, its controller pays any amount of [A] as a cost, and deals that much damage to all units at a battlefield as the effect. Example: {Ancient Henge} is a gear that reads “[Reaction][>] [E]: Pay any amount of Energy to Add that much [A].\" As the ability resolves, its controller pays any amount of Energy as a cost, and Adds that much [A] as the effect. Example: {Insightful Investigator} is a unit that reads “When you play me, choose an opponent. They reveal their hand. You may pay 2 XP to choose a card from their hand. If you do, they discard that card and draw 1.\" As the ability resolves, its controller may pay 2 XP as a cost, and chooses a card from that player’s hand as the effect."
   },
   {
     "number": "204.4.",
@@ -3345,7 +3345,7 @@
   },
   {
     "number": "346.1.",
-    "text": "Focus will not pass in this way if the chain opened as a result of a triggered ability being added to the chain, nor if it opened as a result of an Add ability being added to the chain. Example: the Combat Chain opens as a result of triggered abilities being added to the chain, so when the last item on the Combat Chain resolves and the turn returns to an Open State, Focus will not pass."
+    "text": "Focus will not pass in this way if the chain opened as a result of a triggered ability being added to the chain, nor if it opened as a result of an Add ability being added to the chain. Example: The Combat Chain opens as a result of triggered abilities being added to the chain, so when the last item on the Combat Chain resolves and the turn returns to an Open State, Focus will not pass."
   },
   {
     "number": "347.",
@@ -3505,7 +3505,7 @@
   },
   {
     "number": "355.5.b.",
-    "text": "This does not include making choices for Triggered Abilities of permanents, or Delayed or Reflexive Triggers generated by the item being finalized, even if those abilities trigger when the chain item is played. Example: A unit with a triggered ability that says \"When I'm played, kill a unit\" does not require you to choose a target as it's played. The target will be chosen when the ability triggers. Example: Targon’s Peak reads “When you conquer here, ready up to 2 runes at the end of this turn.\" Readying up to 2 runes at the end of the turn is the effect of a delayed trigger; any choices involved are not made when finalizing the conquer effect but when finalizing the resulting delayed trigger at the end of the turn. See rule 382. Triggered Abilities for more information."
+    "text": "This does not include making choices for Triggered Abilities of permanents, or Delayed or Reflexive Triggers generated by the item being finalized, even if those abilities trigger when the chain item is played. Example: A unit with a triggered ability that says \"When I'm played, kill a unit\" does not require you to choose a target as it's played. The target will be chosen when the ability triggers. Example: {Targon’s Peak} reads “When you conquer here, ready up to 2 runes at the end of this turn.\" Readying up to 2 runes at the end of the turn is the effect of a delayed trigger; any choices involved are not made when finalizing the conquer effect but when finalizing the resulting delayed trigger at the end of the turn. See rule 382. Triggered Abilities for more information."
   },
   {
     "number": "355.6.",
@@ -3577,7 +3577,7 @@
   },
   {
     "number": "355.10.c.1.",
-    "text": "This includes costs within instructions, identified by phrases like “[do X] to [do Y].\" The cost within that instruction is “[do X].\" e.g., “When I hold, you may kill another friendly unit here to draw 1\" does not target anything. e.g., “When you play me, you may spend a {buff} to move a friendly unit\" targets the friendly unit, but not the {buff}."
+    "text": "This includes costs within instructions, identified by phrases like “[do X] to [do Y].\" The cost within that instruction is “[do X].\" e.g., “When I hold, you may kill another friendly unit here to draw 1\" does not target anything. e.g., “When you play me, you may spend a buff to move a friendly unit\" targets the friendly unit, but not the buff."
   },
   {
     "number": "355.10.d.",
@@ -3613,11 +3613,11 @@
   },
   {
     "number": "355.11.b.",
-    "text": "If the group of targets no longer collectively fulfill the targeting restriction as the spell or ability resolves, that spell or ability’s controller must choose a legal subset of the original targets that fulfills the targeting requirement for the spell or ability to affect. Example: A player plays Fox-Fire, a spell that says in part “Kill any number of units at a battlefield with total Might 4 or less.\" That player chooses four 1 [M] Recruit tokens at a single battlefield. As a Reaction, another player gives two of those Recruits +1 [M], so the Recruits’ Mights are 1, 1, 2, and 2. Then Fox-Fire resolves. The Recruits no longer have total Might 4 or less, so Fox-Fire’s controller must choose a legal subset of the original targets to affect. They could choose to kill the two 2 [M] Recruits, or the two 1 [M] Recruits plus one 2 [M] Recruit. The units they choose are Fox-Fire’s remaining legal targets. They can’t choose to affect units at the same battlefield that weren’t initially chosen as targets. They can, however, choose to affect units that were initially chosen as targets that left the chosen battlefield before Fox-Fire resolved as long as those units are all located at the same battlefield."
+    "text": "If the group of targets no longer collectively fulfill the targeting restriction as the spell or ability resolves, that spell or ability’s controller must choose a legal subset of the original targets that fulfills the targeting requirement for the spell or ability to affect. Example: A player plays {Fox-Fire}, a spell that says in part “Kill any number of units at a battlefield with total Might 4 or less.\" That player chooses four 1 [M] Recruit tokens at a single battlefield. As a Reaction, another player gives two of those Recruits +1 [M], so the Recruits’ Mights are 1, 1, 2, and 2. Then {Fox-Fire} resolves. The Recruits no longer have total Might 4 or less, so {Fox-Fire}’s controller must choose a legal subset of the original targets to affect. They could choose to kill the two 2 [M] Recruits, or the two 1 [M] Recruits plus one 2 [M] Recruit. The units they choose are {Fox-Fire}’s remaining legal targets. They can’t choose to affect units at the same battlefield that weren’t initially chosen as targets. They can, however, choose to affect units that were initially chosen as targets that left the chosen battlefield before {Fox-Fire} resolved as long as those units are all located at the same battlefield."
   },
   {
     "number": "355.11.b.1.",
-    "text": "Any legal subset must include the maximum number of legal targets possible for that subset. Example: A player plays Bellow’s Breath, a spell that reads in part “Deal 1 to up to 3 units at the same location.\" They choose 3 units at the same battlefield. In reaction to Bellow’s Breath, the controller of those units plays {Flash}, moving two of them to base. On resolution of Bellow’s Breath, Bellow’s Breath’s controller cannot choose one unit in base and not the other. They may choose either of the legal subsets; the one unit remaining at the battlefield, or the two units in base."
+    "text": "Any legal subset must include the maximum number of legal targets possible for that subset. Example: A player plays {Bellow’s Breath}, a spell that reads in part “Deal 1 to up to 3 units at the same location.\" They choose 3 units at the same battlefield. In reaction to {Bellow’s Breath}, the controller of those units plays {Flash}, moving two of them to base. On resolution of {Bellow’s Breath}, {Bellow’s Breath}’s controller cannot choose one unit in base and not the other. They may choose either of the legal subsets; the one unit remaining at the battlefield, or the two units in base."
   },
   {
     "number": "355.12.",
@@ -3681,11 +3681,11 @@
   },
   {
     "number": "355.17.",
-    "text": "If a Game Effect has introduced a mandatory requirement on any of these choices, that mandatory requirement must be followed if possible. A mandatory requirement is one that specifies what choice can be made or how that choice is made, but doesn't specifically disallow other game states. Example: {Here to Help} is a spell that reads in part “You may play a unit from your hand to a battlefield you control.\" If its controller decides to play a unit, they must play it to a battlefield they control. Example: Rek’Sai, Swarm Queen is a unit that reads “When I attack, you may reveal the top 2 cards of your Main Deck. You may banish one, then play it. If it is a unit, you may play it here. Recycle the rest.\" The “you may play it here,\" portion of this ability is not a mandatory requirement, because the player isn’t required to play the unit to that location."
+    "text": "If a Game Effect has introduced a mandatory requirement on any of these choices, that mandatory requirement must be followed if possible. A mandatory requirement is one that specifies what choice can be made or how that choice is made, but doesn't specifically disallow other game states. Example: {Here to Help} is a spell that reads in part “You may play a unit from your hand to a battlefield you control.\" If its controller decides to play a unit, they must play it to a battlefield they control. Example: {{Rek’Sai, Swarm Queen}} is a unit that reads “When I attack, you may reveal the top 2 cards of your Main Deck. You may banish one, then play it. If it is a unit, you may play it here. Recycle the rest.\" The “you may play it here,\" portion of this ability is not a mandatory requirement, because the player isn’t required to play the unit to that location."
   },
   {
     "number": "355.17.a.",
-    "text": "If there are multiple mandatory requirements that do not conflict, players must make a choice that will satisfy those mandatory requirements. Any individual group of such complementary mandatory requirements that contains as many non-contradictory mandatory requirements as possible forms a set. If there are two or more sets of mandatory requirements that are mutually contradictory, choose one of those sets and ignore the rest. Example: {Here to Help} is played from facedown at Targon’s Peak. Its controller chooses to play a {Dune Drake} from hand. The other battlefield is {Dragon Roost}. When finalizing {Dune Drake}, they choose to pay the [A][A] additional cost from {Dragon Roost}. There are two competing mandatory requirements here: playing {Dune Drake} to Targon’s Peak, or playing it to {Dragon Roost}. {Dune Drake}’s controller must choose one of those requirements to satisfy, and ignore the rest. Example: If {Here to Help} were played from hand, and its controller controlled both battlefields, if they paid the [A][A] additional cost, they would have no choice but to play {Dune Drake} to {Dragon Roost} as it would satisfy both mandatory requirements."
+    "text": "If there are multiple mandatory requirements that do not conflict, players must make a choice that will satisfy those mandatory requirements. Any individual group of such complementary mandatory requirements that contains as many non-contradictory mandatory requirements as possible forms a set. If there are two or more sets of mandatory requirements that are mutually contradictory, choose one of those sets and ignore the rest. Example: {Here to Help} is played from facedown at {Targon’s Peak}. Its controller chooses to play a {Dune Drake} from hand. The other battlefield is {Dragon Roost}. When finalizing {Dune Drake}, they choose to pay the [A][A] additional cost from {Dragon Roost}. There are two competing mandatory requirements here: playing {Dune Drake} to {Targon’s Peak}, or playing it to {Dragon Roost}. {Dune Drake}’s controller must choose one of those requirements to satisfy, and ignore the rest. Example: If {Here to Help} were played from hand, and its controller controlled both battlefields, if they paid the [A][A] additional cost, they would have no choice but to play {Dune Drake} to {Dragon Roost} as it would satisfy both mandatory requirements."
   },
   {
     "number": "355.17.b.",
@@ -3801,7 +3801,7 @@
   },
   {
     "number": "356.4.g.",
-    "text": "If a discount applies a variable cost reduction to the card, that value is checked now. Example: Rhasa, the Sunderer reads “I cost [1] less for each card in your trash.\" The value of this discount depends on the number of cards in the trash. That value is checked during this step when the discount is applied to Rhasa’s cost. If the number of cards in his controller’s trash changes at a later point in the finalization process, that will not affect the value checked during this step or the total cost calculated in this step."
+    "text": "If a discount applies a variable cost reduction to the card, that value is checked now. Example: {Rhasa the Sunderer} reads “I cost [1] less for each card in your trash.\" The value of this discount depends on the number of cards in the trash. That value is checked during this step when the discount is applied to Rhasa’s cost. If the number of cards in his controller’s trash changes at a later point in the finalization process, that will not affect the value checked during this step or the total cost calculated in this step."
   },
   {
     "number": "356.5.",
@@ -3837,7 +3837,7 @@
   },
   {
     "number": "357.2.a.",
-    "text": "Costs that are replaced with other events by replacement effects are still considered paid. Example: A player plays {Cruel Patron}, which says \"As an additional cost to play me, kill a friendly unit.\" They also control Zhonya’s Hourglass, which says “If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it.\" They choose to kill a friendly unit during step 3, but as they pay the cost in step 4, Zhonya’s Hourglass replaces that unit’s death. The cost is considered paid, and the player can continue playing {Cruel Patron}."
+    "text": "Costs that are replaced with other events by replacement effects are still considered paid. Example: A player plays {Cruel Patron}, which says \"As an additional cost to play me, kill a friendly unit.\" They also control {Zhonya's Hourglass}, which says “If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it.\" They choose to kill a friendly unit during step 3, but as they pay the cost in step 4, {Zhonya's Hourglass} replaces that unit’s death. The cost is considered paid, and the player can continue playing {Cruel Patron}."
   },
   {
     "number": "357.3.",
@@ -3861,7 +3861,7 @@
   },
   {
     "number": "358.3.a.",
-    "text": "If a Game Effect prevents the performance of a game action, that effect doesn’t prevent cards and abilities that instruct a player to perform that game action from being played or finalized. Example: {Flash} is a spell that reads in part “Move up to 2 friendly units to base.\" {Vilemaw}’s Lair is a battlefield that reads “Units can’t move from here to base.\" {Flash} is legal to play choosing a unit at {Vilemaw}’s Lair; on resolution of the spell, the move instruction will be negated."
+    "text": "If a Game Effect prevents the performance of a game action, that effect doesn’t prevent cards and abilities that instruct a player to perform that game action from being played or finalized. Example: {Flash} is a spell that reads in part “Move up to 2 friendly units to base.\" {Vilemaw’s Lair} is a battlefield that reads “Units can’t move from here to base.\" {Flash} is legal to play choosing a unit at {Vilemaw’s Lair}; on resolution of the spell, the move instruction will be negated."
   },
   {
     "number": "358.3.b.",
@@ -3949,7 +3949,7 @@
   },
   {
     "number": "359.3.e.5.",
-    "text": "If any of the spell's targets are no longer legal, those game objects, players, or zones are unaffected by the spell as it resolves. Any instructions related to an illegal target can’t be followed. Example: A player plays {Void Seeker}, a spell that says \"Deal 4 to a unit at a battlefield. Draw 1.\" The unit's controller uses a Reaction to move the unit to their base. Since the unit is no longer a legal target, it is not dealt any damage. {Void Seeker}'s controller still draws 1. Example: A player plays Bellow’s Breath targeting a unit in combat that reads in part “I can’t be chosen by enemy spells and abilities unless I’m in combat.\" In reaction, that unit’s controller plays {Flash}, moving the unit to their base. The unit is no longer in combat, so it is no longer a legal target for Bellow’s Breath. The unit will be unaffected by Bellow’s Breath as it resolves. Example: A player plays {Hidden Blade} from the facedown zone at a battlefield, targeting an enemy unit. In reaction to {Hidden Blade}, their opponent plays {Tideturner} from facedown at another battlefield, choosing to swap locations with the unit {Hidden Blade} targeted. When {Hidden Blade} resolves, the chosen unit is no longer at the appropriate battlefield, so any instructions related to that unit are ignored."
+    "text": "If any of the spell's targets are no longer legal, those game objects, players, or zones are unaffected by the spell as it resolves. Any instructions related to an illegal target can’t be followed. Example: A player plays {Void Seeker}, a spell that says \"Deal 4 to a unit at a battlefield. Draw 1.\" The unit's controller uses a Reaction to move the unit to their base. Since the unit is no longer a legal target, it is not dealt any damage. {Void Seeker}'s controller still draws 1. Example: A player plays {Bellow’s Breath} targeting a unit in combat that reads in part “I can’t be chosen by enemy spells and abilities unless I’m in combat.\" In reaction, that unit’s controller plays {Flash}, moving the unit to their base. The unit is no longer in combat, so it is no longer a legal target for {Bellow’s Breath}. The unit will be unaffected by {Bellow’s Breath} as it resolves. Example: A player plays {Hidden Blade} from the facedown zone at a battlefield, targeting an enemy unit. In reaction to {Hidden Blade}, their opponent plays {Tideturner} from facedown at another battlefield, choosing to swap locations with the unit {Hidden Blade} targeted. When {Hidden Blade} resolves, the chosen unit is no longer at the appropriate battlefield, so any instructions related to that unit are ignored."
   },
   {
     "number": "359.3.e.6.",
@@ -4001,7 +4001,7 @@
   },
   {
     "number": "359.3.e.14.b.",
-    "text": "If the Game Action performed in an earlier linked instruction is Negated, this will not affect the later linked instruction, unless the later linked instruction directly references the Game Action being performed. An instruction is Negated if the event its execution generates is replaced or skipped, or if the game action can’t be performed because of a reason other than it being Ignored. Example: {Hidden Blade} reads “Kill a unit at a battlefield. Its controller draws 2.\" This effect is split into two instructions: killing the unit and the targeted unit’s controller drawing 2. The later linked instruction doesn’t reference an action directly, so it will execute even if the kill action of the earlier linked action is negated. Example: {Deathgrip} reads “Kill a friendly unit. If you do, give +[M] equal to its Might to another friendly unit this turn.\" If the friendly unit in question is not killed by {Deathgrip} because its death is replaced with another event, the later linked instruction will not execute because “if you do\" directly references the game action. Example: {Ride the Wind} is a spell that reads in part “Move a friendly unit and ready it.\" {Vilemaw}’s Lair is a battlefield that reads “Units can’t move from here to base.\" If {Ride the Wind} is played on a unit at {Vilemaw}’s Lair choosing the base as its destination, the move instruction will be negated on resolution by the passive ability of {Vilemaw}’s Lair, but the ready instruction will still execute."
+    "text": "If the Game Action performed in an earlier linked instruction is Negated, this will not affect the later linked instruction, unless the later linked instruction directly references the Game Action being performed. An instruction is Negated if the event its execution generates is replaced or skipped, or if the game action can’t be performed because of a reason other than it being Ignored. Example: {Hidden Blade} reads “Kill a unit at a battlefield. Its controller draws 2.\" This effect is split into two instructions: killing the unit and the targeted unit’s controller drawing 2. The later linked instruction doesn’t reference an action directly, so it will execute even if the kill action of the earlier linked action is negated. Example: {Deathgrip} reads “Kill a friendly unit. If you do, give +[M] equal to its Might to another friendly unit this turn.\" If the friendly unit in question is not killed by {Deathgrip} because its death is replaced with another event, the later linked instruction will not execute because “if you do\" directly references the game action. Example: {Ride the Wind} is a spell that reads in part “Move a friendly unit and ready it.\" {Vilemaw’s Lair} is a battlefield that reads “Units can’t move from here to base.\" If {Ride the Wind} is played on a unit at {Vilemaw’s Lair} choosing the base as its destination, the move instruction will be negated on resolution by the passive ability of {Vilemaw’s Lair}, but the ready instruction will still execute."
   },
   {
     "number": "359.3.e.14.c.",
@@ -4013,7 +4013,7 @@
   },
   {
     "number": "359.3.e.16.",
-    "text": "If a Delayed Ability’s duration has ended before it was generated, the Delayed Ability is not generated and any instructions related to it are ignored. Example: Targon’s Peak is a battlefield that reads in part “When you conquer here, ready up to 2 runes at the end of this turn.\" If Targon’s Peak is conquered during the Ending Phase after the beginning of the ending step, such as via an effect like {Thrill of the Hunt}, the delayed trigger will not be generated. Example: {Hostile Takeover} is a spell that reads “Take control of an enemy unit at a battlefield. Ready it.\" and “Lose control of that unit and recall it at end of turn.\" If {Hostile Takeover} is played during the Ending Phase, its delayed triggered ability will not trigger. “At end of turn\" and “at the end of this turn\" are synonymous, so it will not trigger again. Example: {Akshan, Mischievous} reads in part “When you play me, if you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me.\" If Akshan leaves the board in reaction to his play effect, the delayed passive ability “You control it until I leave the board,\" will not be generated. You will not gain control of the targeted gear even for a moment."
+    "text": "If a Delayed Ability’s duration has ended before it was generated, the Delayed Ability is not generated and any instructions related to it are ignored. Example: {Targon’s Peak} is a battlefield that reads in part “When you conquer here, ready up to 2 runes at the end of this turn.\" If {Targon’s Peak} is conquered during the Ending Phase after the beginning of the ending step, such as via an effect like {Thrill of the Hunt}, the delayed trigger will not be generated. Example: {Hostile Takeover} is a spell that reads “Take control of an enemy unit at a battlefield. Ready it.\" and “Lose control of that unit and recall it at end of turn.\" If {Hostile Takeover} is played during the Ending Phase, its delayed triggered ability will not trigger. “At end of turn\" and “at the end of this turn\" are synonymous, so it will not trigger again. Example: {Akshan, Mischievous} reads in part “When you play me, if you paid the additional cost, move an enemy gear to your base. You control it until I leave the board. If it's an Equipment, attach it to me.\" If Akshan leaves the board in reaction to his play effect, the delayed passive ability “You control it until I leave the board,\" will not be generated. You will not gain control of the targeted gear even for a moment."
   },
   {
     "number": "359.3.f.",
@@ -4153,7 +4153,7 @@
   },
   {
     "number": "370.1.a.1.",
-    "text": "Modifying or replacing an event is the same as modifying or replacing that Game Action or change in state that generated that event. Example: Zhonya’s Hourglass reads in part “If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it.\" A unit’s death being replaced by Zhonya’s Hourglass is the same as the kill action that caused that death not occurring. Example: A card reads in part “The next time an enemy unit would become Mighty this turn, banish it instead. Its controller plays a 3 [M] Mech unit token to its location.\" A unit becoming Mighty being replaced by this effect means the unit never became Mighty—no effects that trigger on units becoming Mighty will trigger."
+    "text": "Modifying or replacing an event is the same as modifying or replacing that Game Action or change in state that generated that event. Example: {Zhonya's Hourglass} reads in part “If a friendly unit would die, kill this instead. Heal that unit, exhaust it, and recall it.\" A unit’s death being replaced by {Zhonya's Hourglass} is the same as the kill action that caused that death not occurring. Example: A card reads in part “The next time an enemy unit would become Mighty this turn, banish it instead. Its controller plays a 3 [M] Mech unit token to its location.\" A unit becoming Mighty being replaced by this effect means the unit never became Mighty—no effects that trigger on units becoming Mighty will trigger."
   },
   {
     "number": "370.1.a.2.",
@@ -4177,7 +4177,7 @@
   },
   {
     "number": "370.2.",
-    "text": "A Replacement Effect can only be applied once to an event, or to any Game Actions or events that replace that event. Example: A player plays a spell that reads “gear you control become 1 [M] gear units this turn.\" They control two copies of Zhonya’s Hourglass when the spell resolves. If one of those copies is killed, both of their Replacement Effects will be applied. Whichever is applied first, that Replacement Effect can’t be applied again. When it is applied, it kills its source, which creates an event the other can apply its Replacement Effect to. Once they’ve both applied their Replacement Effect to the original death event and the event that replaced it, they cannot go any further. At that point, whichever Zhonya’s Hourglass applied its Replacement Effect last will die."
+    "text": "A Replacement Effect can only be applied once to an event, or to any Game Actions or events that replace that event. Example: A player plays a spell that reads “gear you control become 1 [M] gear units this turn.\" They control two copies of {Zhonya's Hourglass} when the spell resolves. If one of those copies is killed, both of their Replacement Effects will be applied. Whichever is applied first, that Replacement Effect can’t be applied again. When it is applied, it kills its source, which creates an event the other can apply its Replacement Effect to. Once they’ve both applied their Replacement Effect to the original death event and the event that replaced it, they cannot go any further. At that point, whichever {Zhonya's Hourglass} applied its Replacement Effect last will die."
   },
   {
     "number": "370.3.",
@@ -4221,7 +4221,7 @@
   },
   {
     "number": "373.",
-    "text": "If more than one event occurs simultaneously that Replacement Effects could apply to, each event is treated separately and individually for the purposes of Replacement Effects, and Replacement Effects with the same controller are applied in the order of their controller’s choosing. Example: Two units controlled by the same player die in the same cleanup. That player also controls Zhonya’s Hourglass. They must decide which event to apply Zhonya’s Hourglass to first."
+    "text": "If more than one event occurs simultaneously that Replacement Effects could apply to, each event is treated separately and individually for the purposes of Replacement Effects, and Replacement Effects with the same controller are applied in the order of their controller’s choosing. Example: Two units controlled by the same player die in the same cleanup. That player also controls {Zhonya's Hourglass}. They must decide which event to apply {Zhonya's Hourglass} to first."
   },
   {
     "number": "373.1.",
@@ -4349,7 +4349,7 @@
   },
   {
     "number": "383.1.",
-    "text": "Triggered Abilities can usually be recognized by the word \"when\" followed by a game action or event; the word \"at\" followed by a point in time during the turn sequence; or the phrase “the [Nth] time\" followed by a game action or event. Examples: \"When you conquer here, you may spend a {buff} to draw 1.\" \"At the end of your turn, ready 2 runes.\" “The first time I move each turn, you may ready something else that's exhausted.\""
+    "text": "Triggered Abilities can usually be recognized by the word \"when\" followed by a game action or event; the word \"at\" followed by a point in time during the turn sequence; or the phrase “the [Nth] time\" followed by a game action or event. Examples: \"When you conquer here, you may spend a buff to draw 1.\" \"At the end of your turn, ready 2 runes.\" “The first time I move each turn, you may ready something else that's exhausted.\""
   },
   {
     "number": "383.1.a.",
@@ -4613,11 +4613,11 @@
   },
   {
     "number": "383.4.g.1.",
-    "text": "To do so, that player checks the condition of all of the specified effects, as if they had fulfilled the named part of the condition. Example: Reckoner’s Arena reads “When you hold here, activate the conquer effects of units here.\" For each unit at the battlefield, you will check the trigger condition of their conquer effects to see if the condition has been fulfilled, treating the conquer portion of the condition as having been fulfilled. If all of the conditions are fulfilled for a conquer effect, it is placed on the chain as if it had just triggered. If any of the non-conquer parts of the condition are not fulfilled, it will not be placed on the chain. Example: A spell reads “Activate the play effects of your gear.\" For each gear you control, you will treat it as if you had just played the gear and check the other conditions of that gear. If all of the conditions are fulfilled for a play effect, it is placed on the chain as if it had just triggered."
+    "text": "To do so, that player checks the condition of all of the specified effects, as if they had fulfilled the named part of the condition. Example: {Reckoner’s Arena} reads “When you hold here, activate the conquer effects of units here.\" For each unit at the battlefield, you will check the trigger condition of their conquer effects to see if the condition has been fulfilled, treating the conquer portion of the condition as having been fulfilled. If all of the conditions are fulfilled for a conquer effect, it is placed on the chain as if it had just triggered. If any of the non-conquer parts of the condition are not fulfilled, it will not be placed on the chain. Example: A spell reads “Activate the play effects of your gear.\" For each gear you control, you will treat it as if you had just played the gear and check the other conditions of that gear. If all of the conditions are fulfilled for a play effect, it is placed on the chain as if it had just triggered."
   },
   {
     "number": "383.4.g.2.",
-    "text": "The named part of the condition is fulfilled, but no actual such event occurs. Example: {Red Brambleback} is a unit that reads in part “Your conquer effects for conquering here trigger an additional time.\" Reckoner’s Arena is a battlefield that reads “When you hold here, activate the conquer effects of units here.\" The conquer effects that were activated in this way were not the result of a conquer occurring, so they will not trigger an additional time from {Red Brambleback}’s passive ability if it is located there."
+    "text": "The named part of the condition is fulfilled, but no actual such event occurs. Example: {Red Brambleback} is a unit that reads in part “Your conquer effects for conquering here trigger an additional time.\" {Reckoner’s Arena} is a battlefield that reads “When you hold here, activate the conquer effects of units here.\" The conquer effects that were activated in this way were not the result of a conquer occurring, so they will not trigger an additional time from {Red Brambleback}’s passive ability if it is located there."
   },
   {
     "number": "384.",
@@ -4769,7 +4769,7 @@
   },
   {
     "number": "392.",
-    "text": "Delayed Abilities will resolve or be active just like the ability they augment, but only during the specified time in the effect that created the Delayed Ability. Example: {Ravenborn Tome} reads “The next spell you play this turn deals 1 Bonus Damage.\" This is a Delayed Passive Ability that passively adds 1 Bonus Damage to just the next spell played. The next spell is a specific time, and the 1 Bonus Damage is a passive ability. Example: Noxian Guillotine reads “Choose a unit. Kill it the next time it takes damage this turn.\" When the chosen unit takes damage is the specified time, and killing it is the condition for a Delayed Triggered Ability."
+    "text": "Delayed Abilities will resolve or be active just like the ability they augment, but only during the specified time in the effect that created the Delayed Ability. Example: {Ravenborn Tome} reads “The next spell you play this turn deals 1 Bonus Damage.\" This is a Delayed Passive Ability that passively adds 1 Bonus Damage to just the next spell played. The next spell is a specific time, and the 1 Bonus Damage is a passive ability. Example: {Noxian Guillotine} reads “Choose a unit. Kill it the next time it takes damage this turn.\" When the chosen unit takes damage is the specified time, and killing it is the condition for a Delayed Triggered Ability."
   },
   {
     "number": "393.",
@@ -5365,7 +5365,7 @@
   },
   {
     "number": "420.3.b.2.",
-    "text": "Such game effects may specify those choices or effects based on the condition of the board. If they do so, that information is checked on finalization of the resulting Game Object, unless it is specified as being checked earlier. Example: {Bone Skewer} is a spell that reads in part “Choose a battlefield. An opponent reveals their hand. You may choose a unit from it. They play that unit to that battlefield, ignoring any and all costs.\" The chosen battlefield isn’t checked on finalization of the resulting game object but when the spell itself is resolving. Example: A spell reads in part “Play a unit from your trash to an enemy occupied battlefield, ignoring its Energy cost.\" On finalization, they can choose any enemy occupied battlefield to play the unit to. If no such battlefield exists as the unit is being finalized, it will fail to finalize. Example: Rek’Sai, Swarm Queen is a unit that reads “When I attack, you may reveal the top 2 cards of your Main Deck. You may banish one, then play it. If it is a unit, you may play it here. Recycle the rest.\" The attack trigger adds a permission to the normal valid locations for the played unit, that being “here.\" The “here\" in Rek’Sai’s ability is a referent, whose information is checked when the ability resolves. As such, it will not check on finalization of the unit being played."
+    "text": "Such game effects may specify those choices or effects based on the condition of the board. If they do so, that information is checked on finalization of the resulting Game Object, unless it is specified as being checked earlier. Example: {Bone Skewer} is a spell that reads in part “Choose a battlefield. An opponent reveals their hand. You may choose a unit from it. They play that unit to that battlefield, ignoring any and all costs.\" The chosen battlefield isn’t checked on finalization of the resulting game object but when the spell itself is resolving. Example: A spell reads in part “Play a unit from your trash to an enemy occupied battlefield, ignoring its Energy cost.\" On finalization, they can choose any enemy occupied battlefield to play the unit to. If no such battlefield exists as the unit is being finalized, it will fail to finalize. Example: {Rek’Sai, Swarm Queen} is a unit that reads “When I attack, you may reveal the top 2 cards of your Main Deck. You may banish one, then play it. If it is a unit, you may play it here. Recycle the rest.\" The attack trigger adds a permission to the normal valid locations for the played unit, that being “here.\" The “here\" in Rek’Sai’s ability is a referent, whose information is checked when the ability resolves. As such, it will not check on finalization of the unit being played."
   },
   {
     "number": "420.3.c.",
@@ -5381,7 +5381,7 @@
   },
   {
     "number": "420.4.a.1.",
-    "text": "If a game effect prevents the resolution of the card—for example, because the card was countered—abilities that trigger on playing cards will not trigger. See rule 426. Counter for more information."
+    "text": "If a game effect prevents the resolution of the card — for example, because the card was countered — abilities that trigger on playing cards will not trigger. See rule 426. Counter for more information."
   },
   {
     "number": "420.4.b.",
@@ -5621,23 +5621,23 @@
   },
   {
     "number": "427.",
-    "text": "{Buff}"
+    "text": "Buff"
   },
   {
     "number": "427.1.",
-    "text": "Buffing is the action of placing a {Buff} counter on a Unit. See rule 701. Buffs for more information."
+    "text": "Buffing is the action of placing a Buff counter on a Unit. See rule 701. Buffs for more information."
   },
   {
     "number": "427.1.a.",
-    "text": "A {Buff} is also an object."
+    "text": "A Buff is also an object."
   },
   {
     "number": "427.1.b.",
-    "text": "To {Buff} a unit, place a {Buff} Counter on it if it does not have one already"
+    "text": "To Buff a unit, place a Buff Counter on it if it does not have one already"
   },
   {
     "number": "427.1.b.1.",
-    "text": "If the unit already has a {Buff} Counter on it, it does not get another one."
+    "text": "If the unit already has a Buff Counter on it, it does not get another one."
   },
   {
     "number": "427.1.b.2.",
@@ -5645,7 +5645,7 @@
   },
   {
     "number": "427.1.c.",
-    "text": "Units with {Buff} Counters can still be chosen for actions that {Buff} units, but will not be Buffed as part of the execution. Example: A spell reads \"{Buff} a unit. Then, if it was buffed this way, draw a card.\" It will place a {buff} counter on a unit that has no {buff} counter, and then its controller will draw a card. However, if the player chooses a unit with a {buff} counter on it already, then the card will not be drawn. Example: A unit reads “When you {buff} me, ready me.\" If that unit is chosen for a game effect that would {buff} it and it is already buffed, its ability will not trigger."
+    "text": "Units with Buff Counters can still be chosen for actions that Buff units, but will not be Buffed as part of the execution. Example: A spell reads \"Buff a unit. Then, if it was buffed this way, draw a card.\" It will place a buff counter on a unit that has no buff counter, and then its controller will draw a card. However, if the player chooses a unit with a buff counter on it already, then the card will not be drawn. Example: A unit reads “When you buff me, ready me.\" If that unit is chosen for a game effect that would buff it and it is already buffed, its ability will not trigger."
   },
   {
     "number": "427.2.",
@@ -5653,11 +5653,11 @@
   },
   {
     "number": "427.2.a.",
-    "text": "Players may only {Buff} units when Game Effects direct them to do so."
+    "text": "Players may only Buff units when Game Effects direct them to do so."
   },
   {
     "number": "427.3.",
-    "text": "This action is formatted as \"{Buff} [one or more units].\" e.g., \"{Buff} a unit.\" e.g., \"{Buff} a friendly unit.\" e.g., \"{Buff} two friendly units at the same battlefield.\""
+    "text": "This action is formatted as \"Buff [one or more units].\" e.g., \"Buff a unit.\" e.g., \"Buff a friendly unit.\" e.g., \"Buff two friendly units at the same battlefield.\""
   },
   {
     "number": "428.",
@@ -6457,31 +6457,31 @@
   },
   {
     "number": "442.1.",
-    "text": "Empowering is the act of rendering one or more Game Objects {Empowered}."
+    "text": "Empowering is the act of rendering one or more Game Objects Empowered."
   },
   {
     "number": "442.1.a.",
-    "text": "{Empowered} is a binary state. A Game Object is {Empowered} or it isn’t."
+    "text": "Empowered is a binary state. A Game Object is Empowered or it isn’t."
   },
   {
     "number": "442.1.b.",
-    "text": "An {Empowered} Game Object can not be {Empowered}."
+    "text": "An Empowered Game Object can not be  Empowered."
   },
   {
     "number": "442.1.c.",
-    "text": "If a Game Object is instructed to be {Empowered} when it is already {Empowered}, nothing additional happens."
+    "text": "If a Game Object is instructed to be Empowered when it is already  Empowered, nothing additional happens."
   },
   {
     "number": "442.1.c.1.",
-    "text": "Some effects may grant a Game Object permission to be {Empowered} multiple times. Such an effect ignores this restriction. For these Game Objects, {Empowered} is not a binary state but a stacking status."
+    "text": "Some effects may grant a Game Object permission to be Empowered multiple times. Such an effect ignores this restriction. For these Game Objects, Empowered is not a binary state but a stacking status."
   },
   {
     "number": "442.2.",
-    "text": "“{Empowered}\" is a state for Game Objects on the board that other game effects and abilities can reference."
+    "text": "“Empowered\" is a state for Game Objects on the board that other game effects and abilities can reference."
   },
   {
     "number": "442.2.a.",
-    "text": "When a Game Object becomes {Empowered} as a result of the Empower game action, that is an event that can similarly be referenced by game effects and abilities."
+    "text": "When a Game Object becomes Empowered as a result of the Empower game action, that is an event that can similarly be referenced by game effects and abilities."
   },
   {
     "number": "442.3.",
@@ -6497,19 +6497,19 @@
   },
   {
     "number": "443.1.",
-    "text": "Disempowering is the act of removing the {Empowered} status from one or more Game Objects."
+    "text": "Disempowering is the act of removing the Empowered status from one or more Game Objects."
   },
   {
     "number": "443.1.a.",
-    "text": "Disempowering affects only cards that are currently {Empowered}."
+    "text": "Disempowering affects only cards that are currently  Empowered."
   },
   {
     "number": "443.1.a.1.",
-    "text": "Game effects that instruct a player to Disempower a card that is not currently {Empowered} will do nothing."
+    "text": "Game effects that instruct a player to Disempower a card that is not currently Empowered will do nothing."
   },
   {
     "number": "443.1.b.",
-    "text": "Disempowering a Game Object that has multiple {Empowered} statuses will remove one of those statuses."
+    "text": "Disempowering a Game Object that has multiple Empowered statuses will remove one of those statuses."
   },
   {
     "number": "443.2.",
@@ -7189,7 +7189,7 @@
   },
   {
     "number": "478.4.",
-    "text": "The removal or disqualification of an effect is separate from the application of the effect, but still can only be applied once. Example: {Fiora, Victorious} has printed Might 4 and says “While I'm Mighty, I have Deflect, Ganking, and Shield.\" If a player places a {buff} on Fiora, her Might is increased in the Arithmetic layer, after the layer for Ability-Altering Effects. The Ability-Altering Effect layer is then re-checked and the abilities Deflect, Ganking, and Shield applied. Since each effect has been applied once and there are no other effects to apply, Fiora’s characteristics are finalized as 5 Might with Deflect, Ganking, and Shield. While a buffed {Fiora, Victorious} is in combat as a defender, an additional +1 Might will be applied in the Arithmetic layer, giving her 6 Might and the 3 keywords. Example: A buffed {Fiora, Victorious} is in combat as a defender when her {buff} is removed. Reevaluating the layers in sequence, she no longer gains Deflect, Ganking, and Shield during the Ability-Altering Effect layer, so when the Arithmetic layer is evaluated, neither the {buff} (which is gone) nor Shield (which she no longer has) apply. She goes directly from 6 Might with three keywords to 4 Might with no keywords."
+    "text": "The removal or disqualification of an effect is separate from the application of the effect, but still can only be applied once. Example: {Fiora, Victorious} has printed Might 4 and says “While I'm Mighty, I have Deflect, Ganking, and Shield.\" If a player places a buff on Fiora, her Might is increased in the Arithmetic layer, after the layer for Ability-Altering Effects. The Ability-Altering Effect layer is then re-checked and the abilities Deflect, Ganking, and Shield applied. Since each effect has been applied once and there are no other effects to apply, Fiora’s characteristics are finalized as 5 Might with Deflect, Ganking, and Shield. While a buffed {Fiora, Victorious} is in combat as a defender, an additional +1 Might will be applied in the Arithmetic layer, giving her 6 Might and the 3 keywords. Example: A buffed {Fiora, Victorious} is in combat as a defender when her buff is removed. Reevaluating the layers in sequence, she no longer gains Deflect, Ganking, and Shield during the Ability-Altering Effect layer, so when the Arithmetic layer is evaluated, neither the buff (which is gone) nor Shield (which she no longer has) apply. She goes directly from 6 Might with three keywords to 4 Might with no keywords."
   },
   {
     "number": "479.",
@@ -7205,7 +7205,7 @@
   },
   {
     "number": "479.1.b.",
-    "text": "When a Copy effect is applied to a Game Object, the traits specified by the Copy Effect replace or are added to the Copyable Traits of the Game Object being Copied as specified by the effect. If no traits are specified by a Copy Effect, all traits of the Game Object are replaced with those of the Copied Game Object. Example: A player triggers Leblanc, {Deceiver}’s hold effect and plays a Reflection token, making it a copy of {Honest Broker}. That player then plays {Mirror Image}, targeting the Reflection token. When the {Mirror Image} Reflection token is played, it copies all of the copyable traits of the original Reflection token - which are currently those of {Honest Broker} which it is a copy of. That player will have three units named {Honest Broker} in play, two of which are token Copies with Temporary."
+    "text": "When a Copy effect is applied to a Game Object, the traits specified by the Copy Effect replace or are added to the Copyable Traits of the Game Object being Copied as specified by the effect. If no traits are specified by a Copy Effect, all traits of the Game Object are replaced with those of the Copied Game Object. Example: A player triggers {Leblanc, Deceiver}’s hold effect and plays a Reflection token, making it a copy of {Honest Broker}. That player then plays {Mirror Image}, targeting the Reflection token. When the {Mirror Image} Reflection token is played, it copies all of the copyable traits of the original Reflection token - which are currently those of {Honest Broker} which it is a copy of. That player will have three units named {Honest Broker} in play, two of which are token Copies with Temporary."
   },
   {
     "number": "479.1.b.1.",
@@ -7685,7 +7685,7 @@
   },
   {
     "number": "491.8.b.1.",
-    "text": "Battlefields controlled during the Scoring Step in the Beginning Phase of a player's turn by that player's teammate are disqualified from being scored by that Team, that turn. Example: A player may not induce their partner to {retreat}, and then conquer a Battlefield their teammate was controlling."
+    "text": "Battlefields controlled during the Scoring Step in the Beginning Phase of a player's turn by that player's teammate are disqualified from being scored by that Team, that turn. Example: A player may not induce their partner to retreat, and then conquer a Battlefield their teammate was controlling."
   },
   {
     "number": "491.8.c.",
@@ -7857,7 +7857,7 @@
   },
   {
     "number": "702.1.",
-    "text": "Buffs can be tracked with a {buff} reminder card from a Riftbound booster pack or with any spare object in your surroundings."
+    "text": "Buffs can be tracked with a buff reminder card from a Riftbound booster pack or with any spare object in your surroundings."
   },
   {
     "number": "702.2.",
@@ -7865,15 +7865,15 @@
   },
   {
     "number": "702.2.a.",
-    "text": "To {Buff} a Unit, a player chooses a Unit and then places a {buff} on it. That Unit is Buffed for as long as the {buff} remains on it."
+    "text": "To Buff a Unit, a player chooses a Unit and then places a buff on it. That Unit is Buffed for as long as the buff remains on it."
   },
   {
     "number": "702.2.b.",
-    "text": "Spending a {Buff} removes a single {Buff} counter from a Unit."
+    "text": "Spending a Buff removes a single Buff counter from a Unit."
   },
   {
     "number": "702.2.b.1.",
-    "text": "A {buff} cannot be spent from a Unit that does not have a {buff}."
+    "text": "A buff cannot be spent from a Unit that does not have a buff."
   },
   {
     "number": "702.2.b.2.",
@@ -7881,15 +7881,15 @@
   },
   {
     "number": "702.3.",
-    "text": "There can only be one {Buff} on a Unit at a time."
+    "text": "There can only be one Buff on a Unit at a time."
   },
   {
     "number": "702.3.a.",
-    "text": "If a {Buff} is added, or instructed to be added, on a Unit that already has a {Buff}, it is not placed instead."
+    "text": "If a Buff is added, or instructed to be added, on a Unit that already has a Buff, it is not placed instead."
   },
   {
     "number": "703.",
-    "text": "Each {Buff} individually contributes +1 Might to a Unit."
+    "text": "Each Buff individually contributes +1 Might to a Unit."
   },
   {
     "number": "704.",
@@ -7969,7 +7969,7 @@
   },
   {
     "number": "715.4.",
-    "text": "If no damage was Dealt, then Bonus Damage will not apply. Example: {Teemo, Strategist} is a unit that reads in part “When I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with Hidden revealed this way, then recycle the revealed cards.\" He has Rabadon’s Deathcrown attached to him. An enemy unit moves to the battlefield where Teemo is located and a combat opens there. Teemo’s controller reveals the top 5 cards of their Main Deck and reveals no cards with Hidden. Although the ability has 3 Bonus Damage from Rabadon’s Deathcrown, no deal action is performed for the Bonus Damage to apply to."
+    "text": "If no damage was Dealt, then Bonus Damage will not apply. Example: {Teemo, Strategist} is a unit that reads in part “When I defend, choose an enemy unit here and reveal the top 5 cards of your Main Deck. Deal 1 to that unit for each card with Hidden revealed this way, then recycle the revealed cards.\" He has {Rabadon’s Deathcrown} attached to him. An enemy unit moves to the battlefield where Teemo is located and a combat opens there. Teemo’s controller reveals the top 5 cards of their Main Deck and reveals no cards with Hidden. Although the ability has 3 Bonus Damage from {Rabadon’s Deathcrown}, no deal action is performed for the Bonus Damage to apply to."
   },
   {
     "number": "715.4.a.",
@@ -8069,7 +8069,7 @@
   },
   {
     "number": "719.4.a.",
-    "text": "This is true of all statuses aside from location, Attached, and Top-Most. Example: If the top-most card becomes stunned, it does not affect the state of any attached cards. Example: If an attached card becomes {empowered}, it does not affect the state of its top-most card."
+    "text": "This is true of all statuses aside from location, Attached, and Top-Most. Example: If the top-most card becomes stunned, it does not affect the state of any attached cards. Example: If an attached card becomes empowered, it does not affect the state of its top-most card."
   },
   {
     "number": "719.5.",
@@ -8265,7 +8265,7 @@
   },
   {
     "number": "738.",
-    "text": "If multiple Additional Turns are queued, they are added to the queue in the order the Game Effects that generated them occurred. Example: The First Player plays, through some means, two Time Warps during their turn. The Time Warps create two Additional Turns for their controller and insert them into the turn queue after the current turn. If the turn queue is represented as [> A > B > C > D >], then these Additional Turns will appear as [> A > A* > A* > B > C > D >]. After the last Additional Turn is played, the queue returns to its previously queued turns. The “*\" denotes that a turn is an Additional Turn. Example: The First Player plays {Promising Future} during their turn, during the resolution of which the Second and Fourth Player choose, banish, and play one {Time Warp} each. The Fourth Player’s {Time Warp} resolves first, inserting an Additional Turn for them in the queue as such: [> A > D* > B > C > D >]. The Second Player’s {Time Warp} resolves afterwards, inserting that turn: [> A > B* > D* > B > C > D >]. When the First Player passes the turn, the Second Player will take their turn, followed by the Fourth Player, after which the queue returns to its previously queued turns."
+    "text": "If multiple Additional Turns are queued, they are added to the queue in the order the Game Effects that generated them occurred. Example: The First Player plays, through some means, two {Time Warp}s during their turn. The {Time Warp}s create two Additional Turns for their controller and insert them into the turn queue after the current turn. If the turn queue is represented as [> A > B > C > D >], then these Additional Turns will appear as [> A > A* > A* > B > C > D >]. After the last Additional Turn is played, the queue returns to its previously queued turns. The “*\" denotes that a turn is an Additional Turn. Example: The First Player plays {Promising Future} during their turn, during the resolution of which the Second and Fourth Player choose, banish, and play one {{Time Warp}} each. The Fourth Player’s {{Time Warp}} resolves first, inserting an Additional Turn for them in the queue as such: [> A > D* > B > C > D >]. The Second Player’s {{Time Warp}} resolves afterwards, inserting that turn: [> A > B* > D* > B > C > D >]. When the First Player passes the turn, the Second Player will take their turn, followed by the Fourth Player, after which the queue returns to its previously queued turns."
   },
   {
     "number": "739.",
@@ -8477,11 +8477,11 @@
   },
   {
     "number": "761.1.",
-    "text": "1. Stating the exact name of the card. Example: “Kai’Sa, Evolutionary\" identifies the card Kai’Sa, Evolutionary."
+    "text": "1. Stating the exact name of the card. Example: “{Kai’Sa, Evolutionary}\" identifies the card Kai’Sa, Evolutionary."
   },
   {
     "number": "761.2.",
-    "text": "2. Identifying a combination of traits and characteristics that can identify that card uniquely. Example: “The blue Kai’Sa,\" “the 6 [M] Kai’Sa\" or “the [6] Energy Kai’Sa\" are sufficient to identify Kai’Sa, Evolutionary when there are no other cards that satisfy those traits. Example: If there is only one unit with Kato in their name, saying “Kato\" is sufficient to identify the card in question even if the exact name of the card is “{Kato the Arm}.\""
+    "text": "2. Identifying a combination of traits and characteristics that can identify that card uniquely. Example: “The blue Kai’Sa,\" “the 6 [M] Kai’Sa\" or “the [6] Energy Kai’Sa\" are sufficient to identify {Kai’Sa, Evolutionary} when there are no other cards that satisfy those traits. Example: If there is only one unit with Kato in their name, saying “Kato\" is sufficient to identify the card in question even if the exact name of the card is “{Kato the Arm}.\""
   },
   {
     "number": "762.",
@@ -8793,7 +8793,7 @@
   },
   {
     "number": "808.1.d.1.",
-    "text": "If the Permanent with the effect is not sent to the Trash, for example because its \"killed\" event was replaced with a recall, the triggered ability will be removed from the chain. Example: {Draven, Audacious} is killed in combat. Draven reads in part “When I die in combat, choose an opponent. They gain 1 point.\" Draven’s controller has a Zhonya’s Hourglass in base. Draven’s death is replaced by him being healed, recalled, and exhausted. Draven’s triggered ability will be removed from the chain."
+    "text": "If the Permanent with the effect is not sent to the Trash, for example because its \"killed\" event was replaced with a recall, the triggered ability will be removed from the chain. Example: {Draven, Audacious} is killed in combat. Draven reads in part “When I die in combat, choose an opponent. They gain 1 point.\" Draven’s controller has a {Zhonya's Hourglass} in base. Draven’s death is replaced by him being healed, recalled, and exhausted. Draven’s triggered ability will be removed from the chain."
   },
   {
     "number": "808.1.d.2.",
@@ -8969,7 +8969,7 @@
   },
   {
     "number": "811.2.",
-    "text": "Abilities and instructions of hidden cards other than the choices listed above function as normal. Example: {Stand United} is a spell that has Hidden and says “{Buff} a friendly unit. Buffs give an additional +1 might to friendly units this turn.\" If it’s played from facedown, the first part of its ability must choose a friendly unit at the same battlefield, but the second part of its ability affects all friendly units with buffs, no matter where they are."
+    "text": "Abilities and instructions of hidden cards other than the choices listed above function as normal. Example: {Stand United} is a spell that has Hidden and says “Buff a friendly unit. Buffs give an additional +1 might to friendly units this turn.\" If it’s played from facedown, the first part of its ability must choose a friendly unit at the same battlefield, but the second part of its ability affects all friendly units with buffs, no matter where they are."
   },
   {
     "number": "811.3.",
@@ -9717,7 +9717,7 @@
   },
   {
     "number": "827.1.c.1.",
-    "text": "Empower is functionally short for “[Cost]: Empower this. Play only if not {Empowered}.\""
+    "text": "Empower is functionally short for “[Cost]: Empower this. Play only if not  Empowered.\""
   },
   {
     "number": "827.1.c.2.",
@@ -9733,11 +9733,11 @@
   },
   {
     "number": "827.1.c.5.",
-    "text": "Game Objects with Empower abilities may have or gain permissions to be {Empowered} multiple times. Such Game Objects ignore the normal “Play only if not {Empowered}.\" restriction on Empower abilities."
+    "text": "Game Objects with Empower abilities may have or gain permissions to be Empowered multiple times. Such Game Objects ignore the normal “Play only if not  Empowered.\" restriction on Empower abilities."
   },
   {
     "number": "827.2.",
-    "text": "When the Empower action completes from this keyword, the source permanent or legend becomes {Empowered}."
+    "text": "When the Empower action completes from this keyword, the source permanent or legend becomes  Empowered."
   },
   {
     "number": "827.2.a.",
@@ -9753,23 +9753,23 @@
   },
   {
     "number": "828.",
-    "text": "{Empowered}"
+    "text": " Empowered"
   },
   {
     "number": "828.1.",
-    "text": "{Empowered} is a Dependent Keyword."
+    "text": " Empowered is a Dependent Keyword."
   },
   {
     "number": "828.1.a.",
-    "text": "It is formatted as “[{Empowered}][>] [Text].\""
+    "text": "It is formatted as “[ Empowered][>] [Text].\""
   },
   {
     "number": "828.1.b.",
-    "text": "Starting from the keyword to the end of the clause, the entire statement is the {Empowered} Ability."
+    "text": "Starting from the keyword to the end of the clause, the entire statement is the Empowered Ability."
   },
   {
     "number": "828.1.b.1.",
-    "text": "It is functionally short for “While I have the {Empowered} status, this card gains ‘[Text]’.\""
+    "text": "It is functionally short for “While I have the Empowered status, this card gains ‘[Text]’.\""
   },
   {
     "number": "828.1.b.2.",
@@ -9777,15 +9777,15 @@
   },
   {
     "number": "828.1.c.",
-    "text": "As long as the Game Object has the {Empowered} status, then the Dependent Ability will be active."
+    "text": "As long as the Game Object has the Empowered status, then the Dependent Ability will be active."
   },
   {
     "number": "828.1.d.",
-    "text": "If the Dependent Ability is a Triggered Ability whose condition is “When I become {Empowered},\" or a permutation thereof, it will be active and trigger when its source becomes {Empowered}."
+    "text": "If the Dependent Ability is a Triggered Ability whose condition is “When I become  Empowered,\" or a permutation thereof, it will be active and trigger when its source becomes  Empowered."
   },
   {
     "number": "828.2.",
-    "text": "{Empowered} and whether or not a card has an {Empowered} Ability is a characteristic of the card that may be checked or referenced by other Game Effects."
+    "text": " Empowered and whether or not a card has an Empowered Ability is a characteristic of the card that may be checked or referenced by other Game Effects."
   },
   {
     "number": "829.",

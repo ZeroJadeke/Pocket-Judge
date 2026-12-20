@@ -44,6 +44,9 @@ class SettingsView extends StatelessWidget {
           const Divider(),
           CheckboxListTile(
             title: Text('Highlight search results', style: optionStyle),
+            subtitle: const Text(
+              'Highlight text when searching.',
+            ),            
             value: preferences.isSearchHighlightEnabled,
             activeColor: accentOrange,
             side: const BorderSide(color: accentOrange),
@@ -54,7 +57,27 @@ class SettingsView extends StatelessWidget {
             },
           ),
           CheckboxListTile(
+            title: Text(
+              'Fancy formatting for the Core Rules',
+              style: optionStyle,
+            ),
+            subtitle: const Text(
+              'Show Riftbound icons and backers instead of bracketed text.',
+            ),
+            value: preferences.isCoreRulesFormattingEnabled,
+            activeColor: accentOrange,
+            side: const BorderSide(color: accentOrange),
+            onChanged: (isEnabled) {
+              if (isEnabled != null) {
+                preferences.setCoreRulesFormattingEnabled(isEnabled);
+              }
+            },
+          ),
+          CheckboxListTile(
             title: Text('Enable exit confirmation', style: optionStyle),
+            subtitle: const Text(
+              'Add a confirmation menu to exit the app.',
+            ),            
             value: preferences.isExitConfirmationEnabled,
             activeColor: accentOrange,
             side: const BorderSide(color: accentOrange),
