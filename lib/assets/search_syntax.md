@@ -1,6 +1,6 @@
 ### Search Syntax
 `n` or `name`: Searches the card\'s name. Punctuation and capitalization are ignored. This is also the default behavior for any unqualified search terms.  
-**Examples**: `n:draven` finds all cards with \'Draven\' in the name. `kaisa` finds all cards with \'Kai\'sa\' in the name.
+**Examples**: `n:draven` finds all cards with \'Draven\' in the name. `kaisa` finds all cards with \'Kai\'sa\' in the name. `name:"Kai’Sa, Evolutionary"` also matches `Kai'Sa, Evolutionary`.
 ***
 `w` or `watcher`: Searches card text for the given term. Punctuation and capitalization are ignored.  
 **Examples**: `w:deathknell` finds all cards with \'Deathknell\' in the text.

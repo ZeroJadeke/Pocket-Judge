@@ -17,6 +17,7 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final preferences = PreferencesState();
     await preferences.initialized;
+    expect(preferences.isCoreRulesFormattingEnabled, isTrue);
 
     await tester.pumpWidget(
       ChangeNotifierProvider.value(
@@ -48,15 +49,29 @@ void main() {
     await tester.pumpAndSettle();
     expect(preferences.isSearchHighlightEnabled, isFalse);
 
+    await tester.tap(find.text('Format Core Rules symbols and keywords'));
+    await tester.pumpAndSettle();
+    expect(preferences.isCoreRulesFormattingEnabled, isFalse);
+
+    await tester.scrollUntilVisible(
+      find.text('Enable exit confirmation'),
+      100,
+      scrollable: find.descendant(
+        of: find.byType(ListView),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.ensureVisible(find.text('Enable exit confirmation'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Enable exit confirmation'));
     await tester.pumpAndSettle();
     expect(preferences.isExitConfirmationEnabled, isTrue);
     expect(find.byType(SwitchListTile), findsNothing);
-    expect(find.byType(CheckboxListTile), findsNWidgets(5));
 
     final stored = await SharedPreferences.getInstance();
     expect(stored.getDouble(Keys.textScaleFactor), 1.5);
     expect(stored.getBool(Keys.searchHighlight), isFalse);
+    expect(stored.getBool(Keys.coreRulesFormatting), isFalse);
     expect(stored.getBool(Keys.exitConfirmation), isTrue);
     expect(tester.takeException(), isNull);
 

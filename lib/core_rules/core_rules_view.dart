@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart' hide Stack;
 import 'package:localstorage/localstorage.dart';
+import 'package:pocket_judge/card_search/card_search_view.dart';
 import 'package:pocket_judge/preferences_state.dart';
 import 'package:pocket_judge/utils/exit_confirmation.dart';
 import 'package:pocket_judge/utils/extensions/context_extensions.dart';
@@ -100,11 +101,26 @@ class _CoreRulesViewState extends State<CoreRulesView> {
       }
     }
 
+    void cardLinkCallback(String originatingRuleNumber, String cardName) {
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (_) => CardSearchView(
+            title: 'Card Search',
+            initialSearch: 'name:"$cardName"',
+            backToRuleNumber: originatingRuleNumber,
+          ),
+        ),
+      );
+    }
+
     _filteredRules = context.select<CoreRulesViewModel, List<RuleModel>>(
       (vm) => vm.rules,
     );
     final highlightSearchMatches = context.select<PreferencesState, bool>(
       (preferences) => preferences.isSearchHighlightEnabled,
+    );
+    final isCoreRulesFormattingEnabled = context.select<PreferencesState, bool>(
+      (preferences) => preferences.isCoreRulesFormattingEnabled,
     );
 
     void jump() {
@@ -165,12 +181,16 @@ class _CoreRulesViewState extends State<CoreRulesView> {
                 padding: EdgeInsets.only(bottom: fab == null ? 0 : 96),
                 itemCount: _filteredRules!.length,
                 itemBuilder: (context, index) {
+                  final rule = _filteredRules![index];
                   return RuleWidget(
-                    model: _filteredRules![index],
+                    model: rule,
                     callback: linkCallback,
+                    useRiftboundIcons: isCoreRulesFormattingEnabled,
                     shouldIndent: !_viewModel.isFiltered,
                     searchQuery: _textController.text,
                     highlightSearchMatches: highlightSearchMatches,
+                    onCardTap: (cardName) =>
+                        cardLinkCallback(rule.number, cardName),
                   );
                 },
               ),

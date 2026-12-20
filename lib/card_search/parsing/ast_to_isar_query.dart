@@ -1,20 +1,58 @@
 import 'package:isar_community/isar.dart';
 
 import '../../constants.dart';
+import '../card.dart';
 import 'ast_node.dart';
 
 class IsarQueryBuilder {
-  static Query<T> buildQuery<T>(IsarCollection<T> collection, AstNode ast) {
-    final filterTree = _convertNode(ast);
+  static Future<Query<CardModel>> buildQuery(
+    IsarCollection<CardModel> collection,
+    AstNode ast,
+  ) async {
+    final names = _containsNameNode(ast)
+        ? await collection.where().nameProperty().findAll()
+        : <String>[];
+    final filterTree = _convertNode(ast, names);
 
     // ignore: experimental_member_use
-    return collection.buildQuery<T>(filter: filterTree);
+    return collection.buildQuery<CardModel>(filter: filterTree);
   }
 
-  static FilterOperation? _convertNode(AstNode node) {
+  static bool _containsNameNode(AstNode node) {
     if (node is BinaryOpNode) {
-      final leftFilter = _convertNode(node.left);
-      final rightFilter = _convertNode(node.right);
+      return _containsNameNode(node.left) || _containsNameNode(node.right);
+    }
+    return node is ValueNode ||
+        (node is PropertyNode && node.propertyName == 'name');
+  }
+
+  static final _punctuation = RegExp(r'\p{P}', unicode: true);
+
+  static FilterOperation _nameFilter(String value, List<String> names) {
+    final normalized = value.replaceAll(_punctuation, '').toLowerCase();
+    if (normalized.isEmpty) {
+      return FilterCondition.contains(
+        property: 'name',
+        value: value,
+        caseSensitive: false,
+      );
+    }
+    final matchingNames = names.where(
+      (name) =>
+          name.replaceAll(_punctuation, '').toLowerCase().contains(normalized),
+    );
+    final filters = matchingNames
+        .map((name) => FilterCondition.equalTo(property: 'name', value: name))
+        .toList();
+    return filters.isEmpty
+        ? FilterCondition.isNull(property: 'name')
+        : FilterGroup.or(filters);
+  }
+
+  static FilterOperation? _convertNode(AstNode node, List<String> names) {
+    if (node is BinaryOpNode) {
+      final leftFilter = _convertNode(node.left, names);
+      final rightFilter = _convertNode(node.right, names);
 
       final filters = <FilterOperation>[];
       if (leftFilter != null) filters.add(leftFilter);
@@ -31,11 +69,7 @@ class IsarQueryBuilder {
     if (node is PropertyNode) {
       final value = _extractValue(node.value) as String;
       FilterOperation? filterCondition = switch (node.propertyName) {
-        'name' => FilterCondition.contains(
-          property: node.propertyName,
-          value: value,
-          caseSensitive: false,
-        ),
+        'name' => _nameFilter(value, names),
         'watcher' => ObjectFilter(
           property: 'text',
           filter: FilterCondition.contains(
@@ -83,11 +117,7 @@ class IsarQueryBuilder {
     }
 
     if (node is ValueNode) {
-      return FilterCondition.contains(
-        property: 'name',
-        value: node.text,
-        caseSensitive: false,
-      );
+      return _nameFilter(node.text, names);
     }
 
     return null;
