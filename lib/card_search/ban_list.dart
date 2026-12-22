@@ -26,6 +26,8 @@ const Map<String, List<String>> bannedCardNames = {
     'Brynhir Thundersong',
     'Dazzling Aurora',
     'Baited Hook',
+    'Emperor\'s Dais',
+    'Star Spring',
   ],
   'constructed_2v2': [
     'Draven, Vanquisher',
@@ -49,6 +51,8 @@ const Map<String, List<String>> bannedCardNames = {
     'Brynhir Thundersong',
     'Dazzling Aurora',
     'Baited Hook',
+    'Emperor\'s Dais',
+    'Star Spring',
   ],
 };
 

@@ -26,13 +26,17 @@ class AboutView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final Uri githubUri = Uri.parse(
-      'https://github.com/Platonic-DIVA/Pocket-Judge',
+      'https://github.com/ZeroJadeke/Pocket-Judge',
     );
     final Uri discordUri = Uri.parse(
-      'https://discord.com/channels/@me/381260200562130944',
+      'https://discord.com/channels/1460345778706055323/1584653861115797707',
     );
-
-    final Uri kofiUri = Uri.parse('https://ko-fi.com/pocketjudge');
+    final Uri kofiUri = Uri.parse(
+      'https://ko-fi.com/pocketjudge'
+    );
+    final Uri legalUri = Uri.parse(
+      'https://www.riotgames.com/en/legal'
+    );
 
     return AppWrapper(
       title: title,
@@ -96,8 +100,30 @@ class AboutView extends StatelessWidget {
               'This app is not produced by or affiliated with Riot Games, Riftbound, Tencent, UVS, or any related entities. All card images remain the copyright of Riot Games. All rules, guides, card information, etc are published by Riot Games.',
             ),
             const SizedBox(height: 10),
-            Text(
-              "Pocket Judge was created under Riot Games' \"Legal Jibber Jabber\" policy using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.",
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: "Pocket Judge was created under Riot Games' "),
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.baseline,
+                    baseline: TextBaseline.alphabetic,
+                    child: InkWell(
+                      onTap: () => launchUrl(legalUri),
+                      child: Text(
+                        '"Legal Jibber Jabber" policy',
+                        style: context.textTheme.bodyMedium!.copyWith(
+                          color: context.colorScheme.secondary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                  ),
+                  TextSpan(
+                    text:
+                        ' using assets owned by Riot Games. Riot Games does not endorse or sponsor this project.',
+                  ),
+                ],
+              ),
             ),
             if (Platform.isAndroid) ...[
               Center(child: Text('Want to support the project?')),

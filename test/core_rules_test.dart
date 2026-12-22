@@ -11,6 +11,109 @@ import 'package:pocket_judge/widgets/rule.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test(
+    'builds the Core Rules index from the requested rule sections',
+    () async {
+      final viewModel = CoreRulesViewModel();
+
+      await viewModel.load();
+
+      expect(viewModel.indexMap.map((entry) => entry.number), [
+        '000.',
+        '001.',
+        '050.',
+        '100.',
+        '101.',
+        '104.',
+        '119.',
+        '125.',
+        '140.',
+        '147.',
+        '153.',
+        '160.',
+        '169.',
+        '173.',
+        '177.',
+        '179.',
+        '188.',
+        '193.',
+        '197.',
+        '201.',
+        '300.',
+        '301.',
+        '318.',
+        '325.',
+        '349.',
+        '360.',
+        '408.',
+        '447.',
+        '461.',
+        '465.',
+        '469.',
+        '475.',
+        '483.',
+        '649.',
+        '700.',
+        '701.',
+        '706.',
+        '712.',
+        '716.',
+        '720.',
+        '726.',
+        '728.',
+        '734.',
+        '739.',
+        '741.',
+        '750.',
+        '756.',
+        '759.',
+        '764.',
+        '800.',
+      ]);
+      expect(viewModel.indexMap[1].parentNumber, '000.');
+      expect(viewModel.indexMap[2].parentNumber, '000.');
+      expect(
+        viewModel.indexMap
+            .singleWhere((entry) => entry.number == '100.')
+            .parentNumber,
+        isNull,
+      );
+      expect(
+        viewModel.indexMap
+            .singleWhere((entry) => entry.number == '101.')
+            .parentNumber,
+        '100.',
+      );
+      expect(
+        viewModel.indexMap
+            .singleWhere((entry) => entry.number == '201.')
+            .parentNumber,
+        '100.',
+      );
+      expect(
+        viewModel.indexMap
+            .singleWhere((entry) => entry.number == '649.')
+            .parentNumber,
+        '300.',
+      );
+      expect(
+        viewModel.indexMap
+            .singleWhere((entry) => entry.number == '800.')
+            .parentNumber,
+        '700.',
+      );
+      expect(
+        viewModel.indexMap.singleWhere((entry) => entry.number == '759.').text,
+        'Naming Cards, Types, and Tags',
+      );
+      for (final entry in viewModel.indexMap) {
+        expect(viewModel.rules[entry.lookup].number, entry.number);
+      }
+
+      viewModel.dispose();
+    },
+  );
+
   testWidgets('does not add a trailing blank line to rules', (
     WidgetTester tester,
   ) async {

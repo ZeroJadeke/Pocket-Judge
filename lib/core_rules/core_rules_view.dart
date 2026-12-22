@@ -151,6 +151,91 @@ class _CoreRulesViewState extends State<CoreRulesView> {
       );
     }
 
+    final indexList = context
+        .select<CoreRulesViewModel, List<CoreRulesIndexEntry>>(
+          (vm) => vm.indexMap,
+        );
+
+    Widget indexEntry(CoreRulesIndexEntry item) {
+      return InkWell(
+        onTap: () {
+          clearSearch();
+          scrollController.jumpTo(index: item.lookup);
+          Navigator.pop(context);
+        },
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              flex: 2,
+              child: Text(
+                item.number,
+                style: context.textTheme.bodyMedium!.copyWith(
+                  color: context.colorScheme.secondary,
+                ),
+              ),
+            ),
+            Expanded(
+              flex: 10,
+              child: Padding(
+                padding: EdgeInsetsGeometry.only(left: 10),
+                child: Text(
+                  item.text,
+                  style: context.textTheme.bodyMedium!.copyWith(
+                    color: context.colorScheme.secondary,
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    final indexDrawer = Drawer(
+      child: Padding(
+        padding: MediaQuery.of(context).viewPadding,
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.only(top: 15, bottom: 1),
+              child: Text('RULES INDEX', style: context.textTheme.titleLarge),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: ListView(
+                  padding: MediaQuery.of(context).viewPadding,
+                  children: [
+                    for (final item in indexList)
+                      if (item.parentNumber == null)
+                        if (indexList.any(
+                          (child) => child.parentNumber == item.number,
+                        ))
+                          ExpansionTile(
+                            shape: BoxBorder.fromLTRB(),
+                            tilePadding: EdgeInsets.zero,
+                            title: Text(
+                              '${item.number} ${item.text}',
+                              style: context.textTheme.titleMedium,
+                            ),
+                            children: [
+                              for (final child in indexList)
+                                if (child.parentNumber == item.number)
+                                  indexEntry(child),
+                            ],
+                          )
+                        else
+                          indexEntry(item),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (bool didPop, Object? _) {
@@ -168,6 +253,7 @@ class _CoreRulesViewState extends State<CoreRulesView> {
       child: AppWrapper(
         title: widget.title,
         searchBar: searchBar,
+        endDrawer: indexDrawer,
         fab: fab,
         extendBodyBehindFab: true,
         handleSystemBack: false,
