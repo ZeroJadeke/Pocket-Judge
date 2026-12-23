@@ -33,6 +33,7 @@ class CardModel {
   String? mightBonus;
   late bool hasErrata;
   Legalities legalities = Legalities();
+  String? subtitle;
 
   CardModel({
     required this.id,
@@ -51,6 +52,7 @@ class CardModel {
     this.mightBonus,
     this.hasErrata = false,
     required this.legalities,
+    this.subtitle,
   });
 
   CardModel.test();
@@ -79,6 +81,7 @@ class CardModel {
     imageList.add(ImageData(id: riftboundId, imgUrl: media.imageUrl));
     images = imageList;
     legalities = Legalities.fromJson(json['legalities']);
+    subtitle = json['subtitle'];
   }
 
   Map<String, dynamic> toJson() {
@@ -98,6 +101,7 @@ class CardModel {
     data['metadata'] = metadata.toJson();
     data['might_bonus'] = mightBonus;
     data['legalities'] = legalities;
+    data['subtitle'] = subtitle;
     return data;
   }
 
@@ -121,13 +125,17 @@ class Attributes {
   int? energy;
   int? might;
   int? power;
+  String? cost;
+  String? powerText;
 
-  Attributes({this.energy, this.might, this.power});
+  Attributes({this.energy, this.might, this.power, this.cost, this.powerText});
 
   Attributes.fromJson(Map<String, dynamic> json) {
     energy = json['energy'];
     might = json['might'];
     power = json['power'];
+    cost = json['cost'];
+    powerText = json['power_text'];
   }
 
   Map<String, dynamic> toJson() {
@@ -135,6 +143,8 @@ class Attributes {
     data['energy'] = energy;
     data['might'] = might;
     data['power'] = power;
+    data['cost'] = cost;
+    data['power_text'] = powerText;
     return data;
   }
 }

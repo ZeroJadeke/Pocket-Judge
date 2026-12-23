@@ -7,6 +7,16 @@ Features a full Card Gallery with Errata and Bans accurately reflected, and a ro
 
 At minimum, you'll need to run `dart run build_runner build` to generate the rest of the models that the database uses.
 
+## Previewing Riot content
+
+Save a Riftbound content API response as JSON, then generate a searchable HTML preview:
+
+```sh
+dart run data_gen/riftbound_content_preview.dart path/to/riot-response.json
+```
+
+The preview is written to `build/riftbound-content-preview.html` by default. An optional second argument selects another output path. Card data is displayed after conversion to the app's `CardModel`.
+
 **Note:** Certain portions of the project, including the key to sign bundles, are _not_ included.
 
 ## Privacy Policy

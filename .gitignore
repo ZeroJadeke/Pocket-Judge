@@ -209,3 +209,5 @@ app.*.map.json
 /android/build
 /lib/assets/cards/*
 /lib/card_search/card.g.dart
+# Widget Preview related
+.widget_preview/
