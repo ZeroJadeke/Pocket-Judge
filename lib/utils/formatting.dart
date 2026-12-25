@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../constants.dart';
 import 'extensions/context_extensions.dart';
@@ -10,6 +11,26 @@ WidgetSpan _buildInlineImageWidget(String runeword) {
     alignment: PlaceholderAlignment.middle,
     child: ImageResolver.getImage(runeword),
   );
+}
+
+const _riftboundIconGlyphs = {
+  '[M]': 'M',
+  '[Might]': 'M',
+  '[E]': 'T',
+  '[R]': 'f',
+  '[G]': 'c',
+  '[B]': 'm',
+  '[P]': 'C',
+  '[Y]': 'o',
+  '[O]': 'p',
+};
+
+String? _getRiftboundIconGlyph(String token) {
+  final symbol = _riftboundIconGlyphs[token];
+  if (symbol != null) return symbol;
+  return RegExp(r'^\[\d+\]$').hasMatch(token)
+      ? token.substring(1, token.length - 1)
+      : null;
 }
 
 class MyCustomClipper extends CustomClipper<Path> {
@@ -35,6 +56,7 @@ List<InlineSpan> formatCardText(
   BuildContext context, {
   bool isReminderText = false,
   double? keywordFontSize,
+  bool useRiftboundIcons = false,
 }) {
   List<InlineSpan> prettified = [];
 
@@ -90,6 +112,7 @@ List<InlineSpan> formatCardText(
           context,
           isReminderText: true,
           keywordFontSize: keywordFontSize,
+          useRiftboundIcons: useRiftboundIcons,
         ),
       );
       prettified.add(TextSpan(text: ')', style: textStyle));
@@ -108,7 +131,7 @@ List<InlineSpan> formatCardText(
         prettified.add(
           WidgetSpan(
             child: Transform.translate(
-              offset: const Offset(-2, 0),
+              offset: const Offset(-2, 3),
               child: ClipPath(
                 clipper: MyCustomClipper(),
                 child: Container(
@@ -143,7 +166,7 @@ List<InlineSpan> formatCardText(
               transform: Matrix4.skewX(-0.2),
               alignment: Alignment.bottomLeft,
               child: Transform.translate(
-                offset: const Offset(-1, 0),
+                offset: const Offset(-1, 3),
                 child: Container(
                   color: getAbilityColor(word, context),
                   padding: const EdgeInsets.only(left: 1),
@@ -167,6 +190,51 @@ List<InlineSpan> formatCardText(
                 ),
               ),
             ),
+          ),
+        );
+      }
+    } else {
+      final runeAsset = useRiftboundIcons
+          ? switch (text) {
+              '[A]' => 'rune_any.svg',
+              '[C]' => 'rune_white.svg',
+              _ => null,
+            }
+          : null;
+      final iconGlyph = useRiftboundIcons ? _getRiftboundIconGlyph(text) : null;
+      if (runeAsset != null || iconGlyph != null) {
+        final iconStyle =
+            (isReminderText ? textStyle : context.textTheme.bodyMedium!)
+                .copyWith(fontFamily: riftboundIcons);
+        final iconSize = MediaQuery.textScalerOf(
+          context,
+        ).scale(iconStyle.fontSize ?? 14);
+        final symbol = runeAsset != null
+            ? SvgPicture.asset(
+                'lib/assets/img/$runeAsset',
+                height: iconSize,
+                width: iconSize,
+              )
+            : Text(
+                iconGlyph!,
+                style: iconStyle.copyWith(height: 1, fontSize: iconSize),
+              );
+        prettified.add(
+          WidgetSpan(
+            alignment: PlaceholderAlignment.baseline,
+            baseline: TextBaseline.alphabetic,
+            style: isReminderText ? textStyle : context.textTheme.bodyMedium,
+            child: Transform.translate(
+              offset: Offset(0, runeAsset != null ? 3 : -1),
+              child: symbol,
+            ),
+          ),
+        );
+      } else {
+        prettified.add(
+          TextSpan(
+            text: text,
+            style: isReminderText ? textStyle : context.textTheme.bodyMedium,
           ),
         );
       }

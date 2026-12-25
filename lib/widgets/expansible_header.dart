@@ -13,6 +13,7 @@ class ExpansibleHeader extends StatelessWidget {
     required this.animation,
     this.hasErrata = false,
     this.legalities,
+    this.badge,
     required this.expansibleController,
   });
 
@@ -21,6 +22,7 @@ class ExpansibleHeader extends StatelessWidget {
   final Animation<double> animation;
   final bool hasErrata;
   final Legalities? legalities;
+  final Widget? badge;
   final ExpansibleController expansibleController;
 
   void _toggleExpand() {
@@ -53,6 +55,11 @@ class ExpansibleHeader extends StatelessWidget {
                 maxLines: canWrapTitle ? 2 : 1,
               ),
             ),
+            if (badge != null)
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 3),
+                child: badge,
+              ),
             if (hasErrata)
               Padding(
                 padding: const EdgeInsets.only(left: 3, right: 3),

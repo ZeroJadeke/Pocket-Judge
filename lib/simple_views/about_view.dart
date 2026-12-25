@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -31,12 +32,9 @@ class AboutView extends StatelessWidget {
     final Uri discordUri = Uri.parse(
       'https://discord.com/channels/1460345778706055323/1584653861115797707',
     );
-    final Uri kofiUri = Uri.parse(
-      'https://ko-fi.com/pocketjudge'
-    );
-    final Uri legalUri = Uri.parse(
-      'https://www.riotgames.com/en/legal'
-    );
+    final Uri kofiUri = Uri.parse('https://ko-fi.com/pocketjudge');
+    final Uri legalUri = Uri.parse('https://www.riotgames.com/en/legal');
+    final Uri riftboundFaqUri = Uri.parse('https://www.riftboundfaq.com');
 
     return AppWrapper(
       title: title,
@@ -47,6 +45,27 @@ class AboutView extends StatelessWidget {
             Text('Pocket Judge', style: context.textTheme.titleLarge),
             Text('Built by Villa and Tobias Vyseri'),
             Text('Maintained by Zero Jadeke and Tobias Vyseri'),
+            const SizedBox(height: 10),
+            Text.rich(
+              TextSpan(
+                children: [
+                  const TextSpan(
+                    text:
+                        'FAQs and Clarifications provided by Christian “Near” Ivicevic at ',
+                  ),
+                  TextSpan(
+                    text: 'RiftboundFAQ.com',
+                    style: context.textTheme.bodyMedium!.copyWith(
+                      color: context.colorScheme.secondary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                    recognizer: TapGestureRecognizer()
+                      ..onTap = () => launchUrl(riftboundFaqUri),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
             FutureBuilder<VersionInfo>(
               future: _fetchPackageInfo(),
               builder: (context, snapshot) {

@@ -100,6 +100,18 @@ void main() {
 
     expect(tester.takeException(), isNull);
     expect(find.byType(SingleChildScrollView), findsOneWidget);
+    expect(
+      find.textContaining('FAQs and Clarifications provided by Christian'),
+      findsOneWidget,
+    );
+    expect(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is RichText &&
+            widget.text.toPlainText().contains('RiftboundFAQ.com'),
+      ),
+      findsOneWidget,
+    );
 
     tester.view.resetPhysicalSize();
     tester.view.resetDevicePixelRatio();

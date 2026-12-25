@@ -6,8 +6,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_cache_manager/flutter_cache_manager.dart';
 import 'package:pasteboard/pasteboard.dart';
+import 'package:provider/provider.dart';
 
 import '../constants.dart';
+import '../errata/errata_viewmodel.dart';
+import '../errata/erratum.dart';
+import '../errata/erratum_widget.dart';
 import '../utils/extensions/context_extensions.dart';
 import '../utils/formatting.dart';
 import '../widgets/expansible_header.dart';
@@ -103,6 +107,9 @@ class _CardWidgetState extends State<CardWidget> {
 
   @override
   Widget build(BuildContext context) {
+    final faqs = context.watch<ErrataViewModel>().faqsForCard(
+      widget.model.name,
+    );
     var relevantText = widget.model.text.rich ?? '';
 
     var prettifiedAbility = formatCardText(relevantText, context);
@@ -344,6 +351,39 @@ class _CardWidgetState extends State<CardWidget> {
                     ],
                   ),
                 ),
+              if (faqs.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                ListTileTheme(
+                  tileColor: context.colorScheme.inversePrimary,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: ExpansionTile(
+                    key: ValueKey(widget.model.name),
+                    shape: const Border(),
+                    collapsedShape: const Border(),
+                    tilePadding: const EdgeInsets.symmetric(horizontal: 12),
+                    leading: Image.asset(
+                      'lib/assets/img/card_notes.png',
+                      width: 24,
+                      height: 24,
+                    ),
+                    title: Text(
+                      "FAQ's and Clarifications",
+                      style: context.textTheme.titleMedium,
+                    ),
+                    iconColor: context.colorScheme.secondary,
+                    collapsedIconColor: context.colorScheme.secondary,
+                    children: [
+                      for (final faq in faqs)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 12),
+                          child: _CardFaqEntry(model: faq),
+                        ),
+                    ],
+                  ),
+                ),
+              ],
             ],
           ),
         );
@@ -353,6 +393,33 @@ class _CardWidgetState extends State<CardWidget> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [header, body],
       ),
+    );
+  }
+}
+
+class _CardFaqEntry extends StatefulWidget {
+  const _CardFaqEntry({required this.model});
+
+  final ErratumModel model;
+
+  @override
+  State<_CardFaqEntry> createState() => _CardFaqEntryState();
+}
+
+class _CardFaqEntryState extends State<_CardFaqEntry> {
+  final _controller = ExpansibleController();
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ErratumWidget(
+      model: widget.model,
+      expansibleController: _controller,
     );
   }
 }

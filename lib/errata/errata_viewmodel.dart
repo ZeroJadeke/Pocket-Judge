@@ -12,6 +12,42 @@ class ErrataViewModel extends ChangeNotifier {
 
   List<ErratumModel> get errata => _filteredErrata;
 
+  String _normalizeCardReferences(String text) => text
+      .toLowerCase()
+      .replaceAll('\u2018', "'")
+      .replaceAll('\u2019', "'")
+      .replaceAll(RegExp(r'\s*,\s*'), ',');
+
+  List<ErratumModel> faqsForCard(String cardName) {
+    final name = _normalizeCardReferences(cardName.trim());
+    if (name.isEmpty) return [];
+
+    return _errata
+        .where((entry) => entry.faqs?.isNotEmpty ?? false)
+        .map((entry) {
+          final nameMatches = _normalizeCardReferences(
+            entry.name,
+          ).contains(name);
+          final galleryMatch =
+              entry.galleryCards?.any(
+                (card) => _normalizeCardReferences(card.trim()) == name,
+              ) ??
+              false;
+          final faqs = nameMatches || galleryMatch ? entry.faqs! : <FaqModel>[];
+          return ErratumModel(
+            name: entry.name,
+            set: entry.set,
+            faqs: faqs,
+            galleryCards: entry.galleryCards,
+            isOfficial: entry.isOfficial,
+            isRiftboundFaq: entry.isRiftboundFaq,
+            sourceUrl: entry.sourceUrl,
+          );
+        })
+        .where((entry) => entry.faqs!.isNotEmpty)
+        .toList();
+  }
+
   void reset() {
     _filteredErrata = _errata;
   }
@@ -47,21 +83,39 @@ class ErrataViewModel extends ChangeNotifier {
     }
 
     final errataFile = await rootBundle.loadString('lib/assets/faqs.json');
-    _errata = await compute(_fetchErrata, errataFile);
+    final riftboundFaqsFile = await rootBundle.loadString(
+      'lib/assets/riftboundfaqs.json',
+    );
+    final officialFaqs = await compute(_parseFaqs, (
+      json: errataFile,
+      isOfficial: true,
+    ));
+    final riftboundFaqs = await compute(_parseFaqs, (
+      json: riftboundFaqsFile,
+      isOfficial: false,
+    ));
+    _errata = [...officialFaqs, ...riftboundFaqs];
 
     _errata.sort((a, b) => a.name.compareTo(b.name));
     _filteredErrata = _errata;
     notifyListeners();
   }
 
-  Future<List<ErratumModel>> _fetchErrata(String errataFile) async {
+  Future<List<ErratumModel>> _parseFaqs(
+    ({String json, bool isOfficial}) input,
+  ) async {
     final List<ErratumModel> errata = [];
 
-    final data = jsonDecode(errataFile);
+    final data = jsonDecode(input.json);
 
     for (final item in data) {
-      final erratum = ErratumModel.fromJson(item);
-      errata.add(erratum);
+      errata.add(
+        ErratumModel.fromJson(
+          item,
+          isOfficial: input.isOfficial,
+          isRiftboundFaq: !input.isOfficial,
+        ),
+      );
     }
 
     return errata;
