@@ -22,10 +22,12 @@ class CardWidget extends StatefulWidget {
     super.key,
     required this.model,
     required this.expansibleController,
+    this.onTap,
   });
 
   final CardModel model;
   final ExpansibleController expansibleController;
+  final VoidCallback? onTap;
 
   @override
   State<CardWidget> createState() => _CardWidgetState();
@@ -227,6 +229,7 @@ class _CardWidgetState extends State<CardWidget> {
         hasErrata: widget.model.hasErrata,
         legalities: widget.model.legalities,
         expansibleController: _expansibleController,
+        onTap: widget.onTap,
       ),
       bodyBuilder: (context, animation) {
         return Padding(

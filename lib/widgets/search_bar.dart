@@ -10,6 +10,7 @@ class CustomSearchBar extends StatefulWidget {
     this.onChanged,
     this.onSubmitted,
     this.onClear,
+    this.focusNode,
   });
 
   final String? hintText;
@@ -17,6 +18,7 @@ class CustomSearchBar extends StatefulWidget {
   final Function? onChanged;
   final Function? onSubmitted;
   final VoidCallback? onClear;
+  final FocusNode? focusNode;
 
   @override
   State<CustomSearchBar> createState() => CustomSearchBarState();
@@ -58,6 +60,7 @@ class CustomSearchBarState extends State<CustomSearchBar> {
         ),
       ],
       controller: _textController,
+      focusNode: widget.focusNode,
     );
   }
 }

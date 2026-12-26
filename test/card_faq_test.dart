@@ -66,6 +66,46 @@ void main() {
     vm.dispose();
   });
 
+  testWidgets('card taps are distinct from automatic expansion', (
+    tester,
+  ) async {
+    final vm = ErrataViewModel();
+    final controller = ExpansibleController();
+    final card = CardModel.test()
+      ..name = 'Test Card'
+      ..hasErrata = false;
+    var tapCount = 0;
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider<ErrataViewModel>.value(
+        value: vm,
+        child: MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: CardWidget(
+                model: card,
+                expansibleController: controller,
+                onTap: () => tapCount++,
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    controller.expand();
+    await tester.pumpAndSettle();
+    expect(tapCount, 0);
+
+    await tester.tap(find.text('Test Card'));
+    await tester.pumpAndSettle();
+    expect(tapCount, 1);
+    expect(tester.takeException(), isNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    controller.dispose();
+    vm.dispose();
+  });
+
   test('card FAQs match titles and content independently of search', () async {
     final vm = ErrataViewModel();
     await vm.load();

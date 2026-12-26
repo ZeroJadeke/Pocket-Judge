@@ -9,9 +9,11 @@ import 'package:plugin_platform_interface/plugin_platform_interface.dart';
 import 'package:pocket_judge/card_search/card.dart';
 import 'package:pocket_judge/card_search/card_search_view.dart';
 import 'package:pocket_judge/card_search/card_search_viewmodel.dart';
+import 'package:pocket_judge/preferences_state.dart';
 import 'package:pocket_judge/utils/hashing.dart';
 import 'package:provider/provider.dart';
 import 'package:shouldly/shouldly.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class FakePathProviderPlatform extends Fake
     with MockPlatformInterfaceMixin
@@ -88,9 +90,17 @@ void main() {
   });
 
   testWidgets('card gallery returns to its originating rule', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = PreferencesState();
+    await preferences.initialized;
+    await preferences.recordRecentCardSearch('Saved card');
+    await preferences.recordRecentCardSearch('Keep card');
     await tester.pumpWidget(
-      ChangeNotifierProvider<SearchViewModel>.value(
-        value: vm,
+      MultiProvider(
+        providers: [
+          ChangeNotifierProvider<SearchViewModel>.value(value: vm),
+          ChangeNotifierProvider<PreferencesState>.value(value: preferences),
+        ],
         child: MaterialApp(
           home: Builder(
             builder: (context) => Scaffold(
@@ -117,6 +127,21 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Go back to 123.'), findsOneWidget);
+    expect(find.text('Saved card'), findsNothing);
+    await tester.tap(find.byType(SearchBar));
+    await tester.pumpAndSettle();
+    expect(find.text('Recently searched cards'), findsOneWidget);
+    expect(find.text('Saved card'), findsOneWidget);
+    expect(find.byIcon(Icons.north_west), findsNWidgets(2));
+    await tester.tap(find.byTooltip('Remove Saved card from recent searches'));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved card'), findsNothing);
+    expect(find.text('Keep card'), findsOneWidget);
+    expect(find.byIcon(Icons.north_west), findsOneWidget);
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).controller!.text,
+      isEmpty,
+    );
     final galleryScaffold = tester.widget<Scaffold>(find.byType(Scaffold).last);
     expect(galleryScaffold.floatingActionButton, isA<FloatingActionButton>());
     final scrollView = tester.widget<SingleChildScrollView>(
@@ -128,6 +153,8 @@ void main() {
 
     expect(find.text('Open gallery'), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    preferences.dispose();
   });
 
   group('Simple name tests', () {

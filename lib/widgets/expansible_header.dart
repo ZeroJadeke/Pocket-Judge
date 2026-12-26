@@ -15,6 +15,7 @@ class ExpansibleHeader extends StatelessWidget {
     this.legalities,
     this.badge,
     required this.expansibleController,
+    this.onTap,
   });
 
   final String title;
@@ -24,8 +25,10 @@ class ExpansibleHeader extends StatelessWidget {
   final Legalities? legalities;
   final Widget? badge;
   final ExpansibleController expansibleController;
+  final VoidCallback? onTap;
 
   void _toggleExpand() {
+    onTap?.call();
     expansibleController.toggle();
   }
 

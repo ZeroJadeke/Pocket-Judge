@@ -11,6 +11,62 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('keeps only the eight most recent distinct card searches', () async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = PreferencesState();
+    await preferences.initialized;
+
+    for (var index = 0; index < 10; index++) {
+      await preferences.recordRecentCardSearch('Card $index');
+    }
+
+    expect(
+      preferences.recentCardSearches.map((search) => search.name).toList(),
+      [
+        'Card 9',
+        'Card 8',
+        'Card 7',
+        'Card 6',
+        'Card 5',
+        'Card 4',
+        'Card 3',
+        'Card 2',
+      ],
+    );
+
+    await preferences.recordRecentCardSearch('Card 5');
+    expect(
+      preferences.recentCardSearches.map((search) => search.name).toList(),
+      [
+        'Card 5',
+        'Card 9',
+        'Card 8',
+        'Card 7',
+        'Card 6',
+        'Card 4',
+        'Card 3',
+        'Card 2',
+      ],
+    );
+
+    await preferences.removeRecentCardSearch('Card 5');
+    expect(
+      preferences.recentCardSearches.map((search) => search.name),
+      isNot(contains('Card 5')),
+    );
+
+    final reloadedPreferences = PreferencesState();
+    await reloadedPreferences.initialized;
+    expect(
+      reloadedPreferences.recentCardSearches
+          .map((search) => search.name)
+          .toList(),
+      preferences.recentCardSearches.map((search) => search.name).toList(),
+    );
+    preferences.dispose();
+    reloadedPreferences.dispose();
+  });
+
   testWidgets('persists text size and settings toggles', (tester) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);

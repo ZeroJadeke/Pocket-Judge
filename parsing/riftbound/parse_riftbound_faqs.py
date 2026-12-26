@@ -17,7 +17,7 @@ ANCHOR = re.compile(r'\[#([^\]]*)\]')
 
 
 def fetch(url):
-    request = Request(url, headers={'User-Agent': 'Pocket-Judge-FAQ-Parser/1.0'})
+    request = Request(url, headers={'User-Agent': 'pocketJudgeFAQParser/1.0'})
     with urlopen(request, timeout=30) as response:
         return response.read().decode('utf-8')
 

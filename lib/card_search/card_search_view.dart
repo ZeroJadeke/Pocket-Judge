@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:pocket_judge/card_search/card_search_viewmodel.dart';
+import 'package:pocket_judge/constants.dart';
+import 'package:pocket_judge/preferences_state.dart';
 import 'package:pocket_judge/widgets/app_wrapper.dart';
 import 'package:provider/provider.dart';
 import 'package:scrollable_positioned_list/scrollable_positioned_list.dart';
@@ -31,26 +33,45 @@ class _CardSearchViewState extends State<CardSearchView> {
   late TextEditingController _textController;
 
   late SearchViewModel _viewModel;
+  final FocusNode _searchFocusNode = FocusNode();
+  bool _isSearchFocused = false;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ItemScrollController();
     _textController = TextEditingController();
+    _searchFocusNode.addListener(_handleSearchFocusChanged);
 
     final initialSearch = widget.initialSearch;
     if (initialSearch != null && initialSearch.isNotEmpty) {
       _textController.text = initialSearch;
-      Provider.of<SearchViewModel>(
-        context,
-        listen: false,
-      ).search(initialSearch);
+      _search(
+        initialSearch,
+        Provider.of<SearchViewModel>(context, listen: false),
+      );
     }
+  }
+
+  void _handleSearchFocusChanged() {
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _isSearchFocused = _searchFocusNode.hasFocus;
+    });
+  }
+
+  Future<void> _search(String? value, SearchViewModel viewModel) async {
+    await viewModel.search(value);
   }
 
   @override
   void dispose() {
     _textController.dispose();
+    _searchFocusNode
+      ..removeListener(_handleSearchFocusChanged)
+      ..dispose();
     for (final item in _expansibleMap.values) {
       item.dispose();
     }
@@ -85,15 +106,17 @@ class _CardSearchViewState extends State<CardSearchView> {
       });
     }
 
-    reset(String? value) {
-      _viewModel.search(value);
+    Future<void> reset(String? value) async {
+      final search = _search(value, _viewModel);
       for (final exp in _expansibleMap.values) {
         exp.collapse();
       }
+      await search;
     }
 
     final searchBar = CustomSearchBar(
       textController: _textController,
+      focusNode: _searchFocusNode,
       onChanged: onSearchTextChanged,
       onSubmitted: reset,
       onClear: clearSearch,
@@ -102,6 +125,14 @@ class _CardSearchViewState extends State<CardSearchView> {
     final filteredCards = context.select<SearchViewModel, List<CardModel>?>(
       (vm) => vm.cards,
     );
+    final recentCardSearches = context
+        .select<PreferencesState, List<RecentCardSearch>>(
+          (preferences) => preferences.recentCardSearches,
+        );
+    final showRecentCardSearches =
+        _isSearchFocused &&
+        _textController.text.isEmpty &&
+        recentCardSearches.isNotEmpty;
     final backToRuleNumber = widget.backToRuleNumber;
     final returnButton = backToRuleNumber == null
         ? null
@@ -134,21 +165,66 @@ class _CardSearchViewState extends State<CardSearchView> {
       }
     });
 
-    if (filteredCards?.isEmpty ?? true) {
+    if (showRecentCardSearches || (filteredCards?.isEmpty ?? true)) {
       body = SingleChildScrollView(
         padding: EdgeInsets.only(bottom: returnButton == null ? 0 : 96),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (filteredCards != null && _viewModel.searchString.isNotEmpty)
+            if (showRecentCardSearches) ...[
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Recently searched cards',
+                  style: context.textTheme.titleMedium,
+                ),
+              ),
+              for (final recent in recentCardSearches)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    recent.name,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.north_west,
+                        color: accentOrange,
+                      ),
+                      IconButton(
+                        tooltip: 'Remove ${recent.name} from recent searches',
+                        icon: const Icon(Icons.close),
+                        color: accentOrange,
+                        onPressed: () {
+                          context
+                              .read<PreferencesState>()
+                              .removeRecentCardSearch(recent.name);
+                        },
+                      ),
+                    ],
+                  ),
+                  onTap: () {
+                    final query = 'name:"${recent.name}"';
+                    _textController.text = query;
+                    reset(query);
+                  },
+                ),
+            ] else if (filteredCards != null &&
+                _viewModel.searchString.isNotEmpty)
               Text(
                 '${_viewModel.cards?.length} results for ${_viewModel.searchString}',
+              )
+            else
+              MarkdownBody(
+                data: _viewModel.searchSyntax,
+                styleSheet: MarkdownStyleSheet.fromTheme(context.theme)
+                    .copyWith(
+                      code: TextStyle(color: context.colorScheme.secondary),
+                    ),
               ),
-            MarkdownBody(
-              data: _viewModel.searchSyntax,
-              styleSheet: MarkdownStyleSheet.fromTheme(
-                context.theme,
-              ).copyWith(code: TextStyle(color: context.colorScheme.secondary)),
-            ),
           ],
         ),
       );
@@ -163,13 +239,22 @@ class _CardSearchViewState extends State<CardSearchView> {
             separatorBuilder: (context, index) => const SizedBox(height: 12),
             itemCount: filteredCards!.length,
             itemBuilder: (context, index) {
-              _expansibleMap[index] ??= ExpansibleController();
-              _expansibleMap[index]!.addListener(() {
-                _scrollController?.jumpTo(index: index);
+              final controller = _expansibleMap.putIfAbsent(index, () {
+                final newController = ExpansibleController();
+                newController.addListener(() {
+                  _scrollController?.jumpTo(index: index);
+                });
+                return newController;
               });
               return CardWidget(
                 model: filteredCards[index],
-                expansibleController: _expansibleMap[index]!,
+                expansibleController: controller,
+                onTap: () {
+                  final card = filteredCards[index];
+                  context.read<PreferencesState>().recordRecentCardSearch(
+                    card.name,
+                  );
+                },
               );
             },
           ),
