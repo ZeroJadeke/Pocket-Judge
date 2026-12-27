@@ -38,6 +38,34 @@ class SearchViewModel extends ChangeNotifier {
     _filteredCards = [];
   }
 
+  CardModel? directlySearchedCard(String? search) {
+    final cards = _filteredCards;
+    if (search == null || cards == null || cards.length != 1) {
+      return null;
+    }
+    final card = cards.single;
+
+    var searchedName = search
+        .trim()
+        .replaceFirst(
+          RegExp(r'^(?:name|n)\s*[:=]\s*', caseSensitive: false),
+          '',
+        )
+        .trim();
+    if (searchedName.startsWith('"') && searchedName.endsWith('"')) {
+      searchedName = searchedName.substring(1, searchedName.length - 1);
+    }
+
+    String normalize(String value) => value
+        .trim()
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .replaceAll('\u2018', "'")
+        .replaceAll('\u2019', "'")
+        .toLowerCase();
+
+    return normalize(searchedName) == normalize(card.name) ? card : null;
+  }
+
   Future search(String? search) async {
     if (search == null || search.isEmpty) {
       _filteredCards = [];

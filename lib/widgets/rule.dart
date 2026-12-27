@@ -87,7 +87,7 @@ class _RenderBackerOverlap extends RenderProxyBox {
       math.max(0, super.computeMaxIntrinsicWidth(height) - _overlap);
 }
 
-class RuleWidget extends StatelessWidget {
+class RuleWidget extends StatefulWidget {
   const RuleWidget({
     super.key,
     required this.model,
@@ -96,6 +96,8 @@ class RuleWidget extends StatelessWidget {
     this.skipStandaloneExampleFormatting = false,
     this.searchQuery,
     this.highlightSearchMatches = true,
+    this.highlightAnimationKey,
+    this.animateHighlight = true,
     this.onCardTap,
     this.useRiftboundIcons = false,
   });
@@ -106,8 +108,55 @@ class RuleWidget extends StatelessWidget {
   final bool skipStandaloneExampleFormatting;
   final String? searchQuery;
   final bool highlightSearchMatches;
+  final int? highlightAnimationKey;
+  final bool animateHighlight;
   final ValueChanged<String>? onCardTap;
   final bool useRiftboundIcons;
+
+  @override
+  State<RuleWidget> createState() => _RuleWidgetState();
+}
+
+class _RuleWidgetState extends State<RuleWidget>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _highlightAnimationController;
+
+  @override
+  void initState() {
+    super.initState();
+    _highlightAnimationController = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 2100),
+    )..addListener(_handleHighlightAnimation);
+    if (widget.highlightAnimationKey != null && widget.animateHighlight) {
+      _highlightAnimationController.forward();
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant RuleWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.highlightAnimationKey != oldWidget.highlightAnimationKey ||
+        widget.animateHighlight != oldWidget.animateHighlight) {
+      if (widget.highlightAnimationKey == null || !widget.animateHighlight) {
+        _highlightAnimationController.stop();
+      } else {
+        _highlightAnimationController.forward(from: 0);
+      }
+    }
+  }
+
+  void _handleHighlightAnimation() {
+    if (mounted && widget.highlightAnimationKey != null) {
+      setState(() {});
+    }
+  }
+
+  @override
+  void dispose() {
+    _highlightAnimationController.dispose();
+    super.dispose();
+  }
 
   static const _riftboundIconGlyphs = {
     '[M]': 'M',
@@ -130,17 +179,6 @@ class RuleWidget extends StatelessWidget {
     return RegExp(r'^\[\d+\]$').hasMatch(token)
         ? token.substring(1, token.length - 1)
         : null;
-  }
-
-  String _getParentRule() {
-    final fragments = model.number.split('.');
-    final parentRuleNumber = fragments
-        .take(math.min(2, fragments.length))
-        .join('.');
-
-    return parentRuleNumber.endsWith('.')
-        ? parentRuleNumber
-        : '$parentRuleNumber.';
   }
 
   double countCharacters(String text, String charToCount) {
@@ -184,6 +222,17 @@ class RuleWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final model = widget.model;
+    final callback = widget.callback;
+    final shouldIndent = widget.shouldIndent;
+    final skipStandaloneExampleFormatting =
+        widget.skipStandaloneExampleFormatting;
+    final searchQuery = widget.searchQuery;
+    final highlightSearchMatches = widget.highlightSearchMatches;
+    final highlightAnimationKey = widget.highlightAnimationKey;
+    final onCardTap = widget.onCardTap;
+    final useRiftboundIcons = widget.useRiftboundIcons;
+
     final ruleText = model.text.trimRight();
     final isStandaloneExample = RegExp(
       r'^(?:\(?[Ee]xamples?\b|[Ff]or [Ee]xample\b)',
@@ -257,12 +306,22 @@ class RuleWidget extends StatelessWidget {
         }
 
         final matchEnd = matchStart + query.length;
+        final matchedStyle = style ?? bodyStyle;
+        final fadeProgress = highlightAnimationKey == null
+            ? 0.0
+            : widget.animateHighlight
+            ? _highlightAnimationController.value
+            : 1.0;
         fragments.add(
           TextSpan(
             text: fragmentText.substring(matchStart, matchEnd),
-            style: (style ?? bodyStyle).copyWith(
-              backgroundColor: highlight,
-              color: highlit,
+            style: matchedStyle.copyWith(
+              backgroundColor: highlight.withValues(alpha: 1 - fadeProgress),
+              color: Color.lerp(
+                highlit,
+                matchedStyle.color ?? context.colorScheme.primary,
+                fadeProgress,
+              ),
             ),
             recognizer: recognizer,
           ),
@@ -490,13 +549,13 @@ class RuleWidget extends StatelessWidget {
       ),
     );
 
-    return Padding(
+    final ruleContent = Padding(
       padding: EdgeInsets.fromLTRB(leftPadding, 0, 0, 12),
       child: Column(
         children: [
           GestureDetector(
             behavior: HitTestBehavior.opaque,
-            onTap: () => callback(model.number, _getParentRule()),
+            onTap: () => callback(model.number, model.number),
             onLongPress: () {
               Clipboard.setData(
                 ClipboardData(text: '${model.number} ${model.text}'),
@@ -508,5 +567,6 @@ class RuleWidget extends StatelessWidget {
         ],
       ),
     );
+    return ruleContent;
   }
 }

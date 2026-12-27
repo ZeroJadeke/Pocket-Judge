@@ -132,6 +132,37 @@ void main() {
     expect(richText.text.toPlainText(), '123. Rule text');
   });
 
+  testWidgets('tapping a rule navigates to the selected rule', (tester) async {
+    final destinations = <(String, String)>[];
+    for (final (number, query) in [
+      ('811.c.2.', '811.c.2'),
+      ('703.4.c.5.', 'penalty'),
+      ('811.', ''),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: RuleWidget(
+              model: RuleModel(number: number, text: 'Selected penalty rule'),
+              searchQuery: query,
+              callback: (String from, String to) {
+                destinations.add((from, to));
+              },
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.byType(RichText));
+      await tester.pump();
+    }
+
+    expect(destinations, [
+      ('811.c.2.', '811.c.2.'),
+      ('703.4.c.5.', '703.4.c.5.'),
+      ('811.', '811.'),
+    ]);
+  });
+
   testWidgets('highlights case-insensitive search matches', (
     WidgetTester tester,
   ) async {
@@ -161,6 +192,95 @@ void main() {
       expect(span.style?.backgroundColor, highlight);
       expect(span.style?.color, highlit);
     }
+  });
+
+  testWidgets('fades only matching words over 2100 milliseconds', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: RuleWidget(
+            model: const RuleModel(number: '123.', text: 'Selected rule'),
+            callback: (_, _) {},
+            searchQuery: 'rule',
+            highlightSearchMatches: true,
+            highlightAnimationKey: 1,
+          ),
+        ),
+      ),
+    );
+
+    TextSpan matchingSpan() {
+      final richText = tester.widget<RichText>(find.byType(RichText));
+      return (richText.text as TextSpan).children!
+          .whereType<TextSpan>()
+          .singleWhere((span) => span.text == 'rule');
+    }
+
+    final initialMatch = matchingSpan();
+    expect(initialMatch.style?.backgroundColor?.a, greaterThan(0));
+    final nonmatchingSpan =
+        (tester.widget<RichText>(find.byType(RichText)).text as TextSpan)
+            .children!
+            .whereType<TextSpan>()
+            .singleWhere((span) => span.text == 'Selected ');
+    expect(nonmatchingSpan.style?.backgroundColor, isNull);
+
+    await tester.pump(const Duration(milliseconds: 1050));
+    final halfwayColor = matchingSpan().style!.backgroundColor!;
+    expect(halfwayColor.a, lessThan(initialMatch.style!.backgroundColor!.a));
+    expect(halfwayColor.a, greaterThan(0));
+
+    await tester.pump(const Duration(milliseconds: 1050));
+    expect(matchingSpan().style!.backgroundColor!.a, 0);
+  });
+
+  testWidgets('disabling animation removes selected rule highlights', (
+    tester,
+  ) async {
+    Future<void> pumpRule(bool animate, int? animationKey) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: RuleWidget(
+              model: const RuleModel(number: '123.', text: 'Selected rule'),
+              callback: (_, _) {},
+              searchQuery: 'rule',
+              highlightAnimationKey: animationKey,
+              animateHighlight: animate,
+            ),
+          ),
+        ),
+      );
+    }
+
+    TextSpan matchingSpan() {
+      final richText = tester.widget<RichText>(find.byType(RichText));
+      return (richText.text as TextSpan).children!
+          .whereType<TextSpan>()
+          .singleWhere((span) => span.text == 'rule');
+    }
+
+    await pumpRule(false, null);
+    expect(matchingSpan().style!.backgroundColor, highlight);
+    expect(matchingSpan().style!.color, highlit);
+    await pumpRule(false, 1);
+    expect(matchingSpan().style!.backgroundColor!.a, 0);
+    final selectedColor = matchingSpan().style!.color;
+    expect(selectedColor, isNot(highlit));
+    await tester.pump(const Duration(seconds: 3));
+    expect(matchingSpan().style!.backgroundColor!.a, 0);
+    expect(matchingSpan().style!.color, selectedColor);
+    await pumpRule(true, 2);
+    await tester.pump(const Duration(milliseconds: 1050));
+    expect(matchingSpan().style!.backgroundColor!.a, lessThan(1));
+    await pumpRule(false, 2);
+    expect(matchingSpan().style!.backgroundColor!.a, 0);
+    expect(matchingSpan().style!.color, selectedColor);
+    await pumpRule(true, 2);
+    await tester.pump(const Duration(milliseconds: 2100));
+    expect(matchingSpan().style!.backgroundColor!.a, 0);
   });
 
   testWidgets('colors and links card names in curly braces', (

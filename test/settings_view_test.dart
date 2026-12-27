@@ -137,6 +137,40 @@ void main() {
     tester.view.resetDevicePixelRatio();
   });
 
+  testWidgets('animation setting persists and can be re-enabled', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final preferences = PreferencesState();
+    await preferences.initialized;
+    expect(preferences.areAnimationsEnabled, isTrue);
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: preferences,
+        child: const MaterialApp(home: SettingsView(title: 'Settings')),
+      ),
+    );
+    await tester.ensureVisible(find.text('Enable animations'));
+    await tester.tap(find.text('Enable animations'));
+    await tester.pumpAndSettle();
+    expect(preferences.areAnimationsEnabled, isFalse);
+
+    final reloaded = PreferencesState();
+    await reloaded.initialized;
+    expect(reloaded.areAnimationsEnabled, isFalse);
+
+    await tester.tap(find.text('Enable animations'));
+    await tester.pumpAndSettle();
+    expect(preferences.areAnimationsEnabled, isTrue);
+    final stored = await SharedPreferences.getInstance();
+    expect(stored.getBool(Keys.animations), isTrue);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    preferences.dispose();
+    reloaded.dispose();
+  });
+
   testWidgets('exit confirmation can disable itself after confirmation', (
     tester,
   ) async {

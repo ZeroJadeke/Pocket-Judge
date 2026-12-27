@@ -128,10 +128,31 @@ void main() {
 
     expect(find.text('Go back to 123.'), findsOneWidget);
     expect(find.text('Saved card'), findsNothing);
+    final recentMenu = find.byType(AnimatedSize);
+    expect(
+      tester.widget<AnimatedSize>(recentMenu).duration,
+      const Duration(milliseconds: 320),
+    );
+    await preferences.setAnimationsEnabled(false);
+    await tester.pump();
+    expect(recentMenu, findsNothing);
     await tester.tap(find.byType(SearchBar));
-    await tester.pumpAndSettle();
+    await tester.pump();
     expect(find.text('Recently searched cards'), findsOneWidget);
     expect(find.text('Saved card'), findsOneWidget);
+    expect(tester.getSize(find.text('Saved card')).height, greaterThan(0));
+    await tester.enterText(find.byType(TextField), 'x');
+    await tester.pump();
+    expect(find.text('Recently searched cards'), findsNothing);
+    await tester.enterText(find.byType(TextField), '');
+    await tester.pump();
+    expect(find.text('Recently searched cards'), findsOneWidget);
+    await preferences.setAnimationsEnabled(true);
+    await tester.pump();
+    expect(
+      tester.widget<AnimatedSize>(recentMenu).duration,
+      const Duration(milliseconds: 320),
+    );
     expect(find.byIcon(Icons.north_west), findsNWidgets(2));
     await tester.tap(find.byTooltip('Remove Saved card from recent searches'));
     await tester.pumpAndSettle();
@@ -145,7 +166,7 @@ void main() {
     final galleryScaffold = tester.widget<Scaffold>(find.byType(Scaffold).last);
     expect(galleryScaffold.floatingActionButton, isA<FloatingActionButton>());
     final scrollView = tester.widget<SingleChildScrollView>(
-      find.byType(SingleChildScrollView),
+      find.byType(SingleChildScrollView).first,
     );
     expect(scrollView.padding, const EdgeInsets.only(bottom: 96));
     await tester.tap(find.text('Go back to 123.'));
@@ -167,6 +188,16 @@ void main() {
         [card1, card2, card3],
       ]),
     );
+
+    test('recognizes a direct single-card name search', () async {
+      await vm.search('foo');
+      expect(vm.directlySearchedCard('Foo'), card1);
+      expect(vm.directlySearchedCard('name:"Foo"'), card1);
+      expect(vm.directlySearchedCard('fo'), isNull);
+
+      await vm.search('ba');
+      expect(vm.directlySearchedCard('ba'), isNull);
+    });
 
     tearDownAll(resetIsarData);
 

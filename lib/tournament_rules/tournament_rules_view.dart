@@ -32,6 +32,9 @@ class _TournamentRulesViewState extends State<TournamentRulesView> {
   late TournamentRulesViewModel _viewModel;
   late String? _firstVisibleRuleNumber;
   late List<RuleModel>? _filteredRules;
+  String? _highlightedRuleNumber;
+  String? _highlightedRuleSearchQuery;
+  int _highlightAnimationKey = 0;
 
   @override
   void initState() {
@@ -81,9 +84,19 @@ class _TournamentRulesViewState extends State<TournamentRulesView> {
       _viewModel.search(null);
     }
 
+    void search(String? value) {
+      if (_highlightedRuleNumber != null) {
+        setState(() {
+          _highlightedRuleNumber = null;
+          _highlightedRuleSearchQuery = null;
+        });
+      }
+      _viewModel.search(value);
+    }
+
     final searchBar = CustomSearchBar(
       textController: _textController,
-      onChanged: _viewModel.search,
+      onChanged: search,
       onSubmitted: _viewModel.search,
       onClear: clearSearch,
     );
@@ -92,6 +105,13 @@ class _TournamentRulesViewState extends State<TournamentRulesView> {
       String originatingRuleNumber,
       String destinationRuleNumber,
     ) {
+      if (_textController.text.trim().isNotEmpty) {
+        setState(() {
+          _highlightedRuleNumber = destinationRuleNumber;
+          _highlightedRuleSearchQuery = _textController.text.trim();
+          _highlightAnimationKey++;
+        });
+      }
       clearSearch();
       localStorage.setItem(ruleToJumpTo, destinationRuleNumber);
       if (originatingRuleNumber != destinationRuleNumber) {
@@ -205,6 +225,9 @@ class _TournamentRulesViewState extends State<TournamentRulesView> {
     final highlightSearchMatches = context.select<PreferencesState, bool>(
       (preferences) => preferences.isSearchHighlightEnabled,
     );
+    final animationsEnabled = context.select<PreferencesState, bool>(
+      (preferences) => preferences.areAnimationsEnabled,
+    );
 
     void jump() {
       final jump = _history.pop();
@@ -265,13 +288,20 @@ class _TournamentRulesViewState extends State<TournamentRulesView> {
                 padding: EdgeInsets.only(bottom: fab == null ? 0 : 96),
                 itemCount: _filteredRules!.length,
                 itemBuilder: (context, index) {
+                  final rule = _filteredRules![index];
                   return RuleWidget(
-                    model: _filteredRules![index],
+                    model: rule,
                     callback: linkCallback,
                     shouldIndent: !_viewModel.isFiltered,
                     skipStandaloneExampleFormatting: true,
-                    searchQuery: _textController.text,
+                    searchQuery: _highlightedRuleNumber == rule.number
+                        ? _highlightedRuleSearchQuery
+                        : _textController.text,
                     highlightSearchMatches: highlightSearchMatches,
+                    animateHighlight: animationsEnabled,
+                    highlightAnimationKey: _highlightedRuleNumber == rule.number
+                        ? _highlightAnimationKey
+                        : null,
                   );
                 },
               ),

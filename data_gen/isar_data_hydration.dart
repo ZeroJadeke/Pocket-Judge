@@ -25,7 +25,12 @@ void main() async {
     await isar.cardModels.putAll(cards);
   });
 
-  final errata = await _addErrata(isar);
+  final contents = await rootBundle.loadString('lib/assets/errata.json');
+  final data = jsonDecode(contents) as List<dynamic>;
+  final errata = await getErrataUpdates(
+    isar,
+    data.map((item) => ErratumModel.fromJson(item)).toList(),
+  );
 
   await isar.writeTxn(() async {
     await isar.cardModels.putAll(errata);
@@ -37,13 +42,13 @@ void main() async {
   return;
 }
 
-Future<List<CardModel>> _addErrata(Isar isar) async {
-  final String contents = await rootBundle.loadString('lib/assets/errata.json');
-  final List<dynamic> data = jsonDecode(contents);
+Future<List<CardModel>> getErrataUpdates(
+  Isar isar,
+  List<ErratumModel> errata,
+) async {
   final List<CardModel> modifiedCards = [];
 
-  for (final item in data) {
-    final erratum = ErratumModel.fromJson(item);
+  for (final erratum in errata) {
     final card = await isar.cardModels
         .filter()
         .nameEndsWith(erratum.name, caseSensitive: false)
@@ -72,7 +77,9 @@ String _enrichText(List<String> domains, String text) {
   });
 
   text = text.replaceAll('[A]', ':rb_rune_rainbow:');
-  text = text.replaceAll('[C]', ':rb_rune_${domains.first.toLowerCase()}:');
+  if (text.contains('[C]')) {
+    text = text.replaceAll('[C]', ':rb_rune_${domains.first.toLowerCase()}:');
+  }
   text = text.replaceAll('[E]', ':rb_exhaust:');
   text = text.replaceAll('[M]', ':rb_might:');
 

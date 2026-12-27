@@ -44,15 +44,28 @@ class SettingsView extends StatelessWidget {
           const Divider(),
           CheckboxListTile(
             title: Text('Highlight search results', style: optionStyle),
-            subtitle: const Text(
-              'Highlight text when searching.',
-            ),            
+            subtitle: const Text('Highlight text when searching.'),
             value: preferences.isSearchHighlightEnabled,
             activeColor: accentOrange,
             side: const BorderSide(color: accentOrange),
             onChanged: (isEnabled) {
               if (isEnabled != null) {
                 preferences.setSearchHighlightEnabled(isEnabled);
+              }
+            },
+          ),
+          CheckboxListTile(
+            title: Text('Enable animations', style: optionStyle),
+            subtitle: const Text(
+              'Animate the \'recent searches\' dropdown of the Card Gallery.'
+              'and the fading of highlighted rules text',
+            ),
+            value: preferences.areAnimationsEnabled,
+            activeColor: accentOrange,
+            side: const BorderSide(color: accentOrange),
+            onChanged: (isEnabled) {
+              if (isEnabled != null) {
+                preferences.setAnimationsEnabled(isEnabled);
               }
             },
           ),
@@ -75,9 +88,7 @@ class SettingsView extends StatelessWidget {
           ),
           CheckboxListTile(
             title: Text('Enable exit confirmation', style: optionStyle),
-            subtitle: const Text(
-              'Add a confirmation menu to exit the app.',
-            ),            
+            subtitle: const Text('Add a confirmation menu to exit the app.'),
             value: preferences.isExitConfirmationEnabled,
             activeColor: accentOrange,
             side: const BorderSide(color: accentOrange),

@@ -33,6 +33,9 @@ class _CoreRulesViewState extends State<CoreRulesView> {
   late CoreRulesViewModel _viewModel;
   late String? _firstVisibleRuleNumber;
   late List<RuleModel>? _filteredRules;
+  String? _highlightedRuleNumber;
+  String? _highlightedRuleSearchQuery;
+  int _highlightAnimationKey = 0;
 
   @override
   void initState() {
@@ -81,9 +84,19 @@ class _CoreRulesViewState extends State<CoreRulesView> {
       _viewModel.search(null);
     }
 
+    void search(String? value) {
+      if (_highlightedRuleNumber != null) {
+        setState(() {
+          _highlightedRuleNumber = null;
+          _highlightedRuleSearchQuery = null;
+        });
+      }
+      _viewModel.search(value);
+    }
+
     final searchBar = CustomSearchBar(
       textController: _textController,
-      onChanged: _viewModel.search,
+      onChanged: search,
       onSubmitted: _viewModel.search,
       onClear: clearSearch,
     );
@@ -92,6 +105,13 @@ class _CoreRulesViewState extends State<CoreRulesView> {
       String originatingRuleNumber,
       String destinationRuleNumber,
     ) {
+      if (_textController.text.trim().isNotEmpty) {
+        setState(() {
+          _highlightedRuleNumber = destinationRuleNumber;
+          _highlightedRuleSearchQuery = _textController.text.trim();
+          _highlightAnimationKey++;
+        });
+      }
       clearSearch();
       localStorage.setItem(ruleToJumpTo, destinationRuleNumber);
       if (originatingRuleNumber != destinationRuleNumber) {
@@ -118,6 +138,9 @@ class _CoreRulesViewState extends State<CoreRulesView> {
     );
     final highlightSearchMatches = context.select<PreferencesState, bool>(
       (preferences) => preferences.isSearchHighlightEnabled,
+    );
+    final animationsEnabled = context.select<PreferencesState, bool>(
+      (preferences) => preferences.areAnimationsEnabled,
     );
     final isCoreRulesFormattingEnabled = context.select<PreferencesState, bool>(
       (preferences) => preferences.isCoreRulesFormattingEnabled,
@@ -273,8 +296,14 @@ class _CoreRulesViewState extends State<CoreRulesView> {
                     callback: linkCallback,
                     useRiftboundIcons: isCoreRulesFormattingEnabled,
                     shouldIndent: !_viewModel.isFiltered,
-                    searchQuery: _textController.text,
+                    searchQuery: _highlightedRuleNumber == rule.number
+                        ? _highlightedRuleSearchQuery
+                        : _textController.text,
                     highlightSearchMatches: highlightSearchMatches,
+                    animateHighlight: animationsEnabled,
+                    highlightAnimationKey: _highlightedRuleNumber == rule.number
+                        ? _highlightAnimationKey
+                        : null,
                     onCardTap: (cardName) =>
                         cardLinkCallback(rule.number, cardName),
                   );

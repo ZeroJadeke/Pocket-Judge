@@ -9,6 +9,7 @@ class PreferencesState with ChangeNotifier {
   bool _isAnnotationsEnabled = false;
   double _textScaleFactor = 1;
   bool _isSearchHighlightEnabled = true;
+  bool _areAnimationsEnabled = true;
   bool _isExitConfirmationEnabled = false;
   bool _isCoreRulesFormattingEnabled = true;
   List<RecentCardSearch> _recentCardSearches = [];
@@ -23,6 +24,7 @@ class PreferencesState with ChangeNotifier {
     _textScaleFactor = _preferences.getDouble(Keys.textScaleFactor) ?? 1;
     _isSearchHighlightEnabled =
         _preferences.getBool(Keys.searchHighlight) ?? true;
+    _areAnimationsEnabled = _preferences.getBool(Keys.animations) ?? true;
     _isExitConfirmationEnabled =
         _preferences.getBool(Keys.exitConfirmation) ?? false;
     _isCoreRulesFormattingEnabled =
@@ -46,6 +48,7 @@ class PreferencesState with ChangeNotifier {
   bool get isAnnotationsEnabled => _isAnnotationsEnabled;
   double get textScaleFactor => _textScaleFactor;
   bool get isSearchHighlightEnabled => _isSearchHighlightEnabled;
+  bool get areAnimationsEnabled => _areAnimationsEnabled;
   bool get isExitConfirmationEnabled => _isExitConfirmationEnabled;
   bool get isCoreRulesFormattingEnabled => _isCoreRulesFormattingEnabled;
   List<RecentCardSearch> get recentCardSearches =>
@@ -123,6 +126,16 @@ class PreferencesState with ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> setAnimationsEnabled(bool isEnabled) async {
+    await initialized;
+    await _savePreference(
+      _preferences.setBool(Keys.animations, isEnabled),
+      Keys.animations,
+    );
+    _areAnimationsEnabled = isEnabled;
+    notifyListeners();
+  }
+
   Future<void> setExitConfirmationEnabled(bool isEnabled) async {
     await initialized;
     await _savePreference(
@@ -148,6 +161,7 @@ class Keys {
   static const annotations = 'Annotations';
   static const textScaleFactor = 'TextScaleFactor';
   static const searchHighlight = 'SearchHighlight';
+  static const animations = 'Animations';
   static const exitConfirmation = 'ExitConfirmation';
   static const coreRulesFormatting = 'CoreRulesFormatting';
   static const recentCardSearches = 'RecentCardSearches';

@@ -34,13 +34,19 @@ Future main() async {
     'h2',
   );
 
-  await _write([
-    ...ogn,
-    ...sfd,
-    ...unl,
-    ...ven,
-    ...rad,
-  ], r'lib/assets/errata.json');
+  final originsFaq = await getErrataFromOriginsFaq(
+    'https://playriftbound.com/en-us/news/rules-and-releases/riftbound-origins-faq/',
+  );
+
+  final errata = [...ogn, ...sfd, ...unl, ...ven, ...rad];
+  final existingErrataNames = errata.map((erratum) => erratum.name).toSet();
+  for (final erratum in originsFaq) {
+    if (existingErrataNames.add(erratum.name)) {
+      errata.add(erratum);
+    }
+  }
+
+  await _write(errata, r'lib/assets/errata.json');
   stdout.writeln(
     'Don\'t forget to add missing type to Porobot and remove \'Basic\' type from runes.',
   );
@@ -422,6 +428,86 @@ Future<List<ErratumModel>> getUnlErrata(String url) async {
     await browser.close();
   }
   return errata;
+}
+
+Future<List<ErratumModel>> getErrataFromOriginsFaq(String url) async {
+  stdout.writeln('Scraping errata from $url...');
+  final browser = await puppeteer.launch(
+    headless: true,
+    args: ['--start-maximized'],
+  );
+
+  try {
+    final page = await browser.newPage();
+    await page.setViewport(DeviceViewport(width: 1920, height: 1080));
+    await page.goto(url, wait: Until.domContentLoaded);
+    await page.waitForFunction(
+      '''() => document.querySelector('main button[data-testid="accordion-trigger"]') !== null''',
+    );
+
+    final scrapedJson = await page.evaluate<String>('''async () => {
+      const buttons = Array.from(
+        document.querySelectorAll('main button[data-testid="accordion-trigger"]'),
+      );
+      const errata = [];
+      const seenNames = new Set();
+
+      for (const button of buttons) {
+        button.click();
+        await new Promise(resolve => setTimeout(resolve, 100));
+
+        const openAnswers = document.querySelectorAll(
+          'main [data-testid="accordion-content"][data-state="open"]',
+        );
+        for (const answer of openAnswers) {
+          const textBlocks = answer.querySelectorAll(
+            'div[style*="overflow: hidden"]',
+          );
+          for (const block of textBlocks) {
+            const heading = block.querySelector('h3');
+            const paragraphs = Array.from(block.querySelectorAll('p'));
+            if (!heading || paragraphs.length === 0 || !block.querySelector('img')) {
+              continue;
+            }
+
+            let name = heading.innerText.trim();
+            const revisedTextSuffix = '(revised text)';
+            if (name.toLowerCase().endsWith(revisedTextSuffix)) {
+              name = name.slice(0, -revisedTextSuffix.length).trim();
+            }
+            if (name === 'Dark Child - Starter') {
+              name = 'Dark Child, Starter';
+            }
+            const newText = paragraphs
+              .map(paragraph => paragraph.innerText.trim())
+              .filter(text => text.length > 0)
+              .join('\\n');
+            if (name && newText && !seenNames.has(name)) {
+              seenNames.add(name);
+              errata.push({ name, newText });
+            }
+          }
+        }
+      }
+
+      return JSON.stringify(errata);
+    }''');
+
+    final data = jsonDecode(scrapedJson) as List<dynamic>;
+    return data.map((item) {
+      final erratum = Map<String, dynamic>.from(item as Map);
+      return ErratumModel(
+        name: (erratum['name'] as String).replaceAll('’', '\''),
+        set: '',
+        newText: erratum['newText'] as String,
+      );
+    }).toList();
+  } catch (e) {
+    stdout.writeln('Error generating errata from $url: $e');
+    rethrow;
+  } finally {
+    await browser.close();
+  }
 }
 
 List<String>? _parseCorrectly(Map<String, dynamic> cardAttributes, String key) {

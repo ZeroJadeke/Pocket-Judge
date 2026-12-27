@@ -63,7 +63,12 @@ class _CardSearchViewState extends State<CardSearchView> {
   }
 
   Future<void> _search(String? value, SearchViewModel viewModel) async {
+    final preferences = context.read<PreferencesState>();
     await viewModel.search(value);
+    final card = viewModel.directlySearchedCard(value);
+    if (card != null) {
+      await preferences.recordRecentCardSearch(card.name);
+    }
   }
 
   @override
@@ -129,6 +134,9 @@ class _CardSearchViewState extends State<CardSearchView> {
         .select<PreferencesState, List<RecentCardSearch>>(
           (preferences) => preferences.recentCardSearches,
         );
+    final animationsEnabled = context.select<PreferencesState, bool>(
+      (preferences) => preferences.areAnimationsEnabled,
+    );
     final showRecentCardSearches =
         _isSearchFocused &&
         _textController.text.isEmpty &&
@@ -165,55 +173,13 @@ class _CardSearchViewState extends State<CardSearchView> {
       }
     });
 
-    if (showRecentCardSearches || (filteredCards?.isEmpty ?? true)) {
+    if (filteredCards?.isEmpty ?? true) {
       body = SingleChildScrollView(
         padding: EdgeInsets.only(bottom: returnButton == null ? 0 : 96),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            if (showRecentCardSearches) ...[
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 12),
-                child: Text(
-                  'Recently searched cards',
-                  style: context.textTheme.titleMedium,
-                ),
-              ),
-              for (final recent in recentCardSearches)
-                ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  title: Text(
-                    recent.name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  trailing: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        Icons.north_west,
-                        color: accentOrange,
-                      ),
-                      IconButton(
-                        tooltip: 'Remove ${recent.name} from recent searches',
-                        icon: const Icon(Icons.close),
-                        color: accentOrange,
-                        onPressed: () {
-                          context
-                              .read<PreferencesState>()
-                              .removeRecentCardSearch(recent.name);
-                        },
-                      ),
-                    ],
-                  ),
-                  onTap: () {
-                    final query = 'name:"${recent.name}"';
-                    _textController.text = query;
-                    reset(query);
-                  },
-                ),
-            ] else if (filteredCards != null &&
-                _viewModel.searchString.isNotEmpty)
+            if (filteredCards != null && _viewModel.searchString.isNotEmpty)
               Text(
                 '${_viewModel.cards?.length} results for ${_viewModel.searchString}',
               )
@@ -261,6 +227,86 @@ class _CardSearchViewState extends State<CardSearchView> {
         ),
       );
     }
+
+    final recentSearchMenu = showRecentCardSearches
+        ? Material(
+            elevation: 8,
+            color: context.theme.scaffoldBackgroundColor,
+            borderRadius: BorderRadius.circular(8),
+            clipBehavior: Clip.antiAlias,
+            child: ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * 0.5,
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
+                      child: Text(
+                        'Recently searched cards',
+                        style: context.textTheme.titleMedium,
+                      ),
+                    ),
+                    for (final recent in recentCardSearches)
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                        ),
+                        title: Text(
+                          recent.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(Icons.north_west, color: accentOrange),
+                            IconButton(
+                              tooltip:
+                                  'Remove ${recent.name} from recent searches',
+                              icon: const Icon(Icons.close),
+                              color: accentOrange,
+                              onPressed: () {
+                                context
+                                    .read<PreferencesState>()
+                                    .removeRecentCardSearch(recent.name);
+                              },
+                            ),
+                          ],
+                        ),
+                        onTap: () {
+                          final query = 'name:"${recent.name}"';
+                          _textController.text = query;
+                          reset(query);
+                        },
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          )
+        : const SizedBox.shrink();
+    body = Stack(
+      children: [
+        Positioned.fill(child: body),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: animationsEnabled
+              ? AnimatedSize(
+                  duration: const Duration(milliseconds: 320),
+                  curve: Curves.easeOutCubic,
+                  alignment: Alignment.topCenter,
+                  child: recentSearchMenu,
+                )
+              : recentSearchMenu,
+        ),
+      ],
+    );
 
     return AppWrapper(
       title: widget.title,

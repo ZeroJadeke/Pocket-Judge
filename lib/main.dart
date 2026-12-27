@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -15,6 +16,7 @@ import 'package:pocket_judge/simple_views/about_view.dart';
 import 'package:pocket_judge/tournament_rules/tournament_rules_viewmodel.dart';
 import 'package:pocket_judge/utils/db.dart';
 import 'package:pocket_judge/utils/extensions/context_extensions.dart';
+import 'package:pocket_judge/widgets/update_alert.dart';
 import 'package:provider/provider.dart';
 import 'package:upgrader/upgrader.dart';
 
@@ -138,11 +140,12 @@ class PocketJudge extends StatelessWidget {
               ),
             );
           },
-          home: UpgradeAlert(
+          home: UpdateAlert(
             upgrader: Upgrader(
               debugLogging: false,
-              debugDisplayAlways: false,
+              debugDisplayAlways: kDebugMode,
               debugDisplayOnce: false,
+              messages: PocketJudgeUpgraderMessages(),
             ),
             child: FutureBuilder(
               future:

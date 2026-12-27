@@ -3,6 +3,9 @@
 A Riftbound Judge-focused mobile application with hyperlinked rules and policy documents. Examples and linked rules are formatted for accessibility, and each **FAQ** released by Riot is available in the app for ease of use.
 Features a full Card Gallery with Errata and Bans accurately reflected, and a robust syntax search to obtain accurate card text without a hassle!
 
+In Settings, disable animations to show recent searches immediately and remove
+rule search highlights immediately after selecting a rule.
+
 ## Building the project
 
 At minimum, you'll need to run `dart run build_runner build` to generate the rest of the models that the database uses.
