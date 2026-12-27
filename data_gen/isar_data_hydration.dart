@@ -54,10 +54,11 @@ Future<List<CardModel>> getErrataUpdates(
         .nameEndsWith(erratum.name, caseSensitive: false)
         .findFirst();
     try {
-      final enrichedText = _enrichText(
-        card!.classification.domain ?? [],
-        erratum.newText!,
-      );
+      // The scraped erratum uses [C], but The Boss's current text uses [A].
+      final text = erratum.name == 'The Boss'
+          ? erratum.newText!.replaceAll('[C]', '[A]')
+          : erratum.newText!;
+      final enrichedText = _enrichText(card!.classification.domain ?? [], text);
       card.text.rich = enrichedText;
       card.hasErrata = true;
       modifiedCards.add(card);
